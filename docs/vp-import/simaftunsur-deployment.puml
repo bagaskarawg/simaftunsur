@@ -1,0 +1,53 @@
+' =====================================================================
+' SIMAFTUNSUR — Deployment Diagram (arsitektur produksi terdistribusi)
+' Notasi mengikuti OMG Unified Modeling Language (UML) v2.5.1
+' (Object Management Group, 2017), Bab 19 "Deployments": node (execution
+' environment), «device», artifact, dan communication path antar-node.
+' Lapisan Sistem Informasi (Laravel/cPanel) dipisahkan dari lapisan
+' komputasi model cerdas (Python/VPS) — separation of concerns.
+' (PlantUML, latar putih).
+' =====================================================================
+
+@startuml SIMAFTUNSUR-Deployment
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #33475B
+skinparam node {
+  BorderColor #33475B
+  BackgroundColor #F4F6F9
+}
+skinparam artifact {
+  BorderColor #2F5FAF
+  BackgroundColor #FFFFFF
+}
+skinparam database {
+  BorderColor #1F7A4D
+  BackgroundColor #FFFFFF
+}
+
+node "Perangkat Pengguna" <<device>> as klien {
+  artifact "Peramban Web\n(Chrome/Edge/Firefox)" as browser
+}
+
+node "Shared Hosting (cPanel)" <<server>> as cpanel {
+  artifact "SIMAFTUNSUR\n(Laravel + Livewire + Tailwind)\nPHP 8.x" as app
+  database "MySQL 8.x\n(skema kemahasiswaan)" as db
+}
+
+node "VPS Pribadi" <<server>> as vps {
+  artifact "Layanan Klasterisasi K-Means\n(FastAPI + scikit-learn)\nPython 3.x" as ml
+}
+
+browser --> app : <<HTTPS>>\nHTML / Livewire
+app --> db : baca/tulis (SQL)\nkoneksi lokal
+app --> ml : <<REST API / HTTPS>>\nPOST /klasterisasi\nheader X-API-Key
+ml --> app : balasan JSON\n(label klaster, centroid,\nSilhouette/DBI/Jaccard/Kruskal-Wallis)
+
+note bottom of vps
+  Layanan Python dijalankan di VPS karena
+  shared hosting cPanel tidak mendukung
+  proses (daemon) Python persisten.
+end note
+
+@enduml
