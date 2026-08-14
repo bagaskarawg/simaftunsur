@@ -207,7 +207,7 @@ class DatabaseSeeder extends Seeder
      * Isi tracer-nya tetap SIMULASI untuk demo.
      *
      * @param  array<string, ProgramStudi>  $prodi  (tak dipakai; dipertahankan
-     *                                               agar tanda tangan run() stabil)
+     *                                              agar tanda tangan run() stabil)
      */
     protected function seedTracer(array $prodi): void
     {

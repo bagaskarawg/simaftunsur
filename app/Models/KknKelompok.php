@@ -63,9 +63,9 @@ class KknKelompok extends Model
     {
         return match ($this->status) {
             'persiapan' => 'Persiapan',
-            'berjalan'  => 'Berjalan',
-            'selesai'   => 'Selesai',
-            default     => ucfirst((string) $this->status),
+            'berjalan' => 'Berjalan',
+            'selesai' => 'Selesai',
+            default => ucfirst((string) $this->status),
         };
     }
 }

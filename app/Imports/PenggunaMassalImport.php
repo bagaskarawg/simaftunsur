@@ -28,7 +28,7 @@ class PenggunaMassalImport implements ToCollection, WithHeadingRow
 
     public function __construct()
     {
-        $this->hasil = new HasilImpor();
+        $this->hasil = new HasilImpor;
         $this->peranValid = array_keys((array) config('peran.peta', []));
     }
 
@@ -39,10 +39,10 @@ class PenggunaMassalImport implements ToCollection, WithHeadingRow
             $data = $this->normalisasiBaris($row->toArray());
 
             $validator = Validator::make($data, [
-                'nip'        => ['required', 'string', 'max:32'],
-                'nama'       => ['required', 'string', 'max:255'],
-                'email'      => ['nullable', 'email', 'max:255'],
-                'peran'      => ['required', 'in:'.implode(',', $this->peranValid)],
+                'nip' => ['required', 'string', 'max:32'],
+                'nama' => ['required', 'string', 'max:255'],
+                'email' => ['nullable', 'email', 'max:255'],
+                'peran' => ['required', 'in:'.implode(',', $this->peranValid)],
                 'kata_sandi' => ['nullable', 'string', 'min:8'],
             ], [
                 'peran.in' => 'Peran harus salah satu: '.implode(', ', $this->peranValid).'.',
@@ -60,7 +60,7 @@ class PenggunaMassalImport implements ToCollection, WithHeadingRow
             $eksisting = Pengguna::where('nip', $data['nip'])->first();
 
             $atribut = [
-                'nama'  => $data['nama'],
+                'nama' => $data['nama'],
                 'email' => $data['email'] ?: null,
                 'peran' => $data['peran'],
             ];
@@ -90,10 +90,10 @@ class PenggunaMassalImport implements ToCollection, WithHeadingRow
             ->first(fn ($v) => $v !== null && $v !== '');
 
         return [
-            'nip'        => trim((string) ($cari(['nip', 'nidn', 'nomor_induk']) ?? '')),
-            'nama'       => trim((string) ($cari(['nama', 'nama_lengkap']) ?? '')),
-            'email'      => ($e = trim((string) ($cari(['email', 'surel']) ?? ''))) !== '' ? $e : null,
-            'peran'      => strtolower(trim((string) ($cari(['peran', 'role']) ?? ''))),
+            'nip' => trim((string) ($cari(['nip', 'nidn', 'nomor_induk']) ?? '')),
+            'nama' => trim((string) ($cari(['nama', 'nama_lengkap']) ?? '')),
+            'email' => ($e = trim((string) ($cari(['email', 'surel']) ?? ''))) !== '' ? $e : null,
+            'peran' => strtolower(trim((string) ($cari(['peran', 'role']) ?? ''))),
             'kata_sandi' => ($s = trim((string) ($cari(['kata_sandi', 'password', 'sandi']) ?? ''))) !== '' ? $s : null,
         ];
     }

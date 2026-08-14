@@ -37,16 +37,16 @@ return [
                 'bobot' => 0.45,
                 'fitur' => [
                     'ipk_rata_rata' => ['bobot' => 0.40, 'arah' => 1],
-                    'ipk_terakhir'  => ['bobot' => 0.30, 'arah' => 1],
-                    'tren'          => ['bobot' => 0.20, 'arah' => 1],
-                    'konsistensi'   => ['bobot' => 0.10, 'arah' => -1],
+                    'ipk_terakhir' => ['bobot' => 0.30, 'arah' => 1],
+                    'tren' => ['bobot' => 0.20, 'arah' => 1],
+                    'konsistensi' => ['bobot' => 0.10, 'arah' => -1],
                 ],
             ],
             'non_akademik' => [
                 'bobot' => 0.35,
                 'fitur' => [
-                    'skor_prestasi'   => ['bobot' => 0.50, 'arah' => 1],
-                    'skor_kegiatan'   => ['bobot' => 0.30, 'arah' => 1],
+                    'skor_prestasi' => ['bobot' => 0.50, 'arah' => 1],
+                    'skor_kegiatan' => ['bobot' => 0.30, 'arah' => 1],
                     'skor_pengabdian' => ['bobot' => 0.20, 'arah' => 1],
                 ],
             ],

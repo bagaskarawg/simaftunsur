@@ -96,12 +96,12 @@ class Pengguna extends Authenticatable
         }
 
         return match ($this->peran) {
-            'admin'      => 'Administrator',
-            'wd3'        => 'Wakil Dekan III',
-            'staf_wd3'   => 'Staf WD III',
-            'kaprodi'    => 'Ketua Program Studi',
+            'admin' => 'Administrator',
+            'wd3' => 'Wakil Dekan III',
+            'staf_wd3' => 'Staf WD III',
+            'kaprodi' => 'Ketua Program Studi',
             'staf_prodi' => 'Staf Prodi',
-            default      => 'Pengguna',
+            default => 'Pengguna',
         };
     }
 

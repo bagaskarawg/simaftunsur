@@ -22,10 +22,10 @@ class LogAktivitas extends Model
     {
         static::create([
             'pengguna_id' => auth()->id(),
-            'aksi'        => $aksi,
-            'model'       => class_basename($model),
-            'deskripsi'   => static::labelModel($model),
-            'ip'          => app()->runningInConsole() ? null : request()->ip(),
+            'aksi' => $aksi,
+            'model' => class_basename($model),
+            'deskripsi' => static::labelModel($model),
+            'ip' => app()->runningInConsole() ? null : request()->ip(),
         ]);
     }
 
@@ -36,10 +36,10 @@ class LogAktivitas extends Model
     {
         static::create([
             'pengguna_id' => $pengguna?->getKey(),
-            'aksi'        => $aksi,
-            'model'       => 'Auth',
-            'deskripsi'   => $pengguna?->nama,
-            'ip'          => app()->runningInConsole() ? null : request()->ip(),
+            'aksi' => $aksi,
+            'model' => 'Auth',
+            'deskripsi' => $pengguna?->nama,
+            'ip' => app()->runningInConsole() ? null : request()->ip(),
         ]);
     }
 
@@ -69,12 +69,12 @@ class LogAktivitas extends Model
     public function labelAksi(): string
     {
         return match ($this->aksi) {
-            'dibuat'  => 'Dibuat',
-            'diubah'  => 'Diubah',
+            'dibuat' => 'Dibuat',
+            'diubah' => 'Diubah',
             'dihapus' => 'Dihapus',
-            'masuk'   => 'Masuk',
-            'keluar'  => 'Keluar',
-            default   => ucfirst($this->aksi),
+            'masuk' => 'Masuk',
+            'keluar' => 'Keluar',
+            default => ucfirst($this->aksi),
         };
     }
 }

@@ -22,7 +22,7 @@ class ResetUserPassword implements ResetsUserPasswords
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
-            'password.min'       => 'Kata sandi minimal 8 karakter.',
+            'password.min' => 'Kata sandi minimal 8 karakter.',
         ])->validate();
 
         /** @var Pengguna $user */

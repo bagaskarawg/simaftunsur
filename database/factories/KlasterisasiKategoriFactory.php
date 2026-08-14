@@ -18,12 +18,12 @@ class KlasterisasiKategoriFactory extends Factory
     public function definition(): array
     {
         return [
-            'nama'        => ucfirst(fake()->unique()->word()),
-            'urutan'      => fake()->numberBetween(1, 5),
-            'deskripsi'   => fake()->sentence(),
+            'nama' => ucfirst(fake()->unique()->word()),
+            'urutan' => fake()->numberBetween(1, 5),
+            'deskripsi' => fake()->sentence(),
             'rekomendasi' => fake()->sentence(),
-            'warna'       => 'cluster-'.fake()->numberBetween(1, 5),
-            'aktif'       => true,
+            'warna' => 'cluster-'.fake()->numberBetween(1, 5),
+            'aktif' => true,
         ];
     }
 }

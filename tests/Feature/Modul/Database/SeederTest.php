@@ -71,8 +71,8 @@ it('mengurutkan relasi nilai IPK berdasarkan semester naik', function () {
     // Sengaja dibuat dengan urutan acak agar pengurutan relasi teruji.
     foreach ([3, 1, 5, 2, 4] as $semester) {
         NilaiIpkSemester::factory()->create([
-            'mahasiswa_id'          => $mahasiswa->id,
-            'semester'              => $semester,
+            'mahasiswa_id' => $mahasiswa->id,
+            'semester' => $semester,
             'semester_ganjil_genap' => $semester % 2 === 1 ? 'ganjil' : 'genap',
         ]);
     }

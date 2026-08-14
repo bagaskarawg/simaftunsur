@@ -15,8 +15,8 @@ class ProgramStudiFactory extends Factory
     public function definition(): array
     {
         return [
-            'kode'    => strtoupper(fake()->unique()->lexify('???')),
-            'nama'    => 'Teknik '.fake()->unique()->word(),
+            'kode' => strtoupper(fake()->unique()->lexify('???')),
+            'nama' => 'Teknik '.fake()->unique()->word(),
             'jenjang' => 'S1',
         ];
     }

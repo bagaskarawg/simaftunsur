@@ -12,7 +12,7 @@ class HasilImpor
 {
     /**
      * @param  int  $ditambah  Baris baru yang berhasil di-insert.
-     * @param  int  $ditimpa   Baris yang menimpa data lama (upsert hit).
+     * @param  int  $ditimpa  Baris yang menimpa data lama (upsert hit).
      * @param  array<int, array{baris: int, pesan: string}>  $gagal  Daftar baris gagal beserta keterangannya.
      */
     public function __construct(

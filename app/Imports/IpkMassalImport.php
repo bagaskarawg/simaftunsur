@@ -29,7 +29,7 @@ class IpkMassalImport implements ToCollection, WithHeadingRow
 
     public function __construct()
     {
-        $this->hasil = new HasilImpor();
+        $this->hasil = new HasilImpor;
     }
 
     public function collection(Collection $baris): void
@@ -52,6 +52,7 @@ class IpkMassalImport implements ToCollection, WithHeadingRow
                     'baris' => $nomorBaris,
                     'pesan' => collect($validator->errors()->all())->implode('; '),
                 ];
+
                 continue;
             }
 
@@ -61,6 +62,7 @@ class IpkMassalImport implements ToCollection, WithHeadingRow
                     'baris' => $nomorBaris,
                     'pesan' => "NPM {$data['npm']} tidak terdaftar.",
                 ];
+
                 continue;
             }
 
@@ -71,14 +73,14 @@ class IpkMassalImport implements ToCollection, WithHeadingRow
             NilaiIpkSemester::updateOrCreate(
                 [
                     'mahasiswa_id' => $mahasiswaId,
-                    'semester'     => $data['semester'],
+                    'semester' => $data['semester'],
                 ],
                 [
-                    'tahun_akademik'        => $data['tahun_akademik'],
+                    'tahun_akademik' => $data['tahun_akademik'],
                     'semester_ganjil_genap' => $data['ganjil_genap'],
-                    'ipk'                   => $data['ipk'],
-                    'sks_diambil'           => $data['sks_diambil'],
-                    'sks_lulus'             => $data['sks_lulus'],
+                    'ipk' => $data['ipk'],
+                    'sks_diambil' => $data['sks_diambil'],
+                    'sks_lulus' => $data['sks_lulus'],
                 ],
             );
 
@@ -99,13 +101,13 @@ class IpkMassalImport implements ToCollection, WithHeadingRow
         $ganjilGenap = strtolower(trim((string) ($cari(['ganjil_genap', 'semester_ganjil_genap', 'periode']) ?? '')));
 
         return [
-            'npm'            => trim((string) ($cari(['npm', 'nim', 'nomor_pokok']) ?? '')),
-            'semester'       => is_numeric($cari(['semester'])) ? (int) $cari(['semester']) : null,
+            'npm' => trim((string) ($cari(['npm', 'nim', 'nomor_pokok']) ?? '')),
+            'semester' => is_numeric($cari(['semester'])) ? (int) $cari(['semester']) : null,
             'tahun_akademik' => trim((string) ($cari(['tahun_akademik', 'tahunakademik', 'ta']) ?? '')),
-            'ganjil_genap'   => in_array($ganjilGenap, ['ganjil', 'genap'], true) ? $ganjilGenap : null,
-            'ipk'            => is_numeric($cari(['ipk'])) ? round((float) $cari(['ipk']), 2) : null,
-            'sks_diambil'    => is_numeric($cari(['sks_diambil', 'sksdiambil'])) ? (int) $cari(['sks_diambil', 'sksdiambil']) : null,
-            'sks_lulus'      => is_numeric($cari(['sks_lulus', 'sks_lolos'])) ? (int) $cari(['sks_lulus', 'sks_lolos']) : null,
+            'ganjil_genap' => in_array($ganjilGenap, ['ganjil', 'genap'], true) ? $ganjilGenap : null,
+            'ipk' => is_numeric($cari(['ipk'])) ? round((float) $cari(['ipk']), 2) : null,
+            'sks_diambil' => is_numeric($cari(['sks_diambil', 'sksdiambil'])) ? (int) $cari(['sks_diambil', 'sksdiambil']) : null,
+            'sks_lulus' => is_numeric($cari(['sks_lulus', 'sks_lolos'])) ? (int) $cari(['sks_lulus', 'sks_lolos']) : null,
         ];
     }
 
@@ -115,13 +117,13 @@ class IpkMassalImport implements ToCollection, WithHeadingRow
     protected function aturan(): array
     {
         return [
-            'npm'            => ['required', 'string', 'size:11'],
-            'semester'       => ['required', 'integer', 'between:1,14'],
+            'npm' => ['required', 'string', 'size:11'],
+            'semester' => ['required', 'integer', 'between:1,14'],
             'tahun_akademik' => ['required', 'string', 'regex:/^\d{4}\/\d{4}$/'],
-            'ganjil_genap'   => ['required', 'in:ganjil,genap'],
-            'ipk'            => ['required', 'numeric', 'between:0,4'],
-            'sks_diambil'    => ['required', 'integer', 'between:0,30'],
-            'sks_lulus'      => ['required', 'integer', 'between:0,30', 'lte:sks_diambil'],
+            'ganjil_genap' => ['required', 'in:ganjil,genap'],
+            'ipk' => ['required', 'numeric', 'between:0,4'],
+            'sks_diambil' => ['required', 'integer', 'between:0,30'],
+            'sks_lulus' => ['required', 'integer', 'between:0,30', 'lte:sks_diambil'],
         ];
     }
 
@@ -131,13 +133,13 @@ class IpkMassalImport implements ToCollection, WithHeadingRow
     protected function pesan(): array
     {
         return [
-            'npm.required'         => 'Kolom NPM wajib diisi.',
-            'npm.size'             => 'NPM harus 11 karakter.',
-            'semester.between'     => 'Semester harus 1-14.',
+            'npm.required' => 'Kolom NPM wajib diisi.',
+            'npm.size' => 'NPM harus 11 karakter.',
+            'semester.between' => 'Semester harus 1-14.',
             'tahun_akademik.regex' => 'Format tahun akademik harus YYYY/YYYY.',
-            'ganjil_genap.in'      => 'Kolom ganjil_genap harus "ganjil" atau "genap".',
-            'ipk.between'          => 'IPK harus 0.00-4.00.',
-            'sks_lulus.lte'        => 'SKS lulus tidak boleh melebihi SKS diambil.',
+            'ganjil_genap.in' => 'Kolom ganjil_genap harus "ganjil" atau "genap".',
+            'ipk.between' => 'IPK harus 0.00-4.00.',
+            'sks_lulus.lte' => 'SKS lulus tidak boleh melebihi SKS diambil.',
         ];
     }
 }

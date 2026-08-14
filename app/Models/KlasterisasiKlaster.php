@@ -33,14 +33,14 @@ class KlasterisasiKlaster extends Model
     protected function casts(): array
     {
         return [
-            'cluster'           => 'integer',
-            'jumlah_anggota'    => 'integer',
-            'centroid'          => 'array',
+            'cluster' => 'integer',
+            'jumlah_anggota' => 'integer',
+            'centroid' => 'array',
             'centroid_terskala' => 'array',
-            'skor_akademik'     => 'float',
+            'skor_akademik' => 'float',
             'skor_non_akademik' => 'float',
-            'skor_bahasa'       => 'float',
-            'skor_komposit'     => 'float',
+            'skor_bahasa' => 'float',
+            'skor_komposit' => 'float',
         ];
     }
 

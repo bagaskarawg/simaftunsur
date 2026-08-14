@@ -28,8 +28,8 @@ class LaporanService
         return [
             'total_mahasiswa' => Mahasiswa::count(),
             'mahasiswa_aktif' => Mahasiswa::where('status', 'aktif')->count(),
-            'rata_ipk'        => NilaiIpkSemester::avg('ipk') !== null ? round((float) NilaiIpkSemester::avg('ipk'), 2) : null,
-            'total_prestasi'  => Prestasi::count(),
+            'rata_ipk' => NilaiIpkSemester::avg('ipk') !== null ? round((float) NilaiIpkSemester::avg('ipk'), 2) : null,
+            'total_prestasi' => Prestasi::count(),
         ];
     }
 
@@ -55,10 +55,10 @@ class LaporanService
             ->orderBy('kode')
             ->get()
             ->map(fn (ProgramStudi $p) => [
-                'kode'     => $p->kode,
-                'nama'     => $p->nama,
-                'jumlah'   => (int) $p->mahasiswa_count,
-                'aktif'    => (int) $p->aktif_count,
+                'kode' => $p->kode,
+                'nama' => $p->nama,
+                'jumlah' => (int) $p->mahasiswa_count,
+                'aktif' => (int) $p->aktif_count,
                 'rata_ipk' => isset($rataIpk[$p->id]) ? round((float) $rataIpk[$p->id], 2) : null,
             ]);
     }
@@ -77,8 +77,8 @@ class LaporanService
             ->get()
             ->map(fn ($baris) => [
                 'angkatan' => (int) $baris->angkatan,
-                'jumlah'   => (int) $baris->jumlah,
-                'aktif'    => (int) $baris->aktif,
+                'jumlah' => (int) $baris->jumlah,
+                'aktif' => (int) $baris->aktif,
             ]);
     }
 
@@ -108,9 +108,9 @@ class LaporanService
     public function rekapTracer(): Collection
     {
         $peta = [
-            'bekerja'       => 'Bekerja',
-            'wirausaha'     => 'Wirausaha',
-            'lanjut_studi'  => 'Lanjut Studi',
+            'bekerja' => 'Bekerja',
+            'wirausaha' => 'Wirausaha',
+            'lanjut_studi' => 'Lanjut Studi',
             'belum_bekerja' => 'Belum Bekerja',
         ];
 
@@ -122,7 +122,7 @@ class LaporanService
         return collect($peta)
             ->map(fn ($label, $kunci) => [
                 'status' => $kunci,
-                'label'  => $label,
+                'label' => $label,
                 'jumlah' => (int) ($hitung[$kunci] ?? 0),
             ])
             ->values();
@@ -136,9 +136,9 @@ class LaporanService
     public function rekapPrestasiTingkat(): Collection
     {
         $peta = [
-            'lokal'         => 'Lokal',
-            'regional'      => 'Regional',
-            'nasional'      => 'Nasional',
+            'lokal' => 'Lokal',
+            'regional' => 'Regional',
+            'nasional' => 'Nasional',
             'internasional' => 'Internasional',
         ];
 
@@ -150,8 +150,8 @@ class LaporanService
         return collect($peta)
             ->map(fn ($label, $kunci) => [
                 'tingkat' => $kunci,
-                'label'   => $label,
-                'jumlah'  => (int) ($hitung[$kunci] ?? 0),
+                'label' => $label,
+                'jumlah' => (int) ($hitung[$kunci] ?? 0),
             ])
             ->values();
     }

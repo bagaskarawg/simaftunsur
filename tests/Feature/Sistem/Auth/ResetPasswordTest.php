@@ -28,9 +28,9 @@ it('mereset kata sandi memakai token & memperbarui kolom kata_sandi', function (
     $token = Password::broker()->createToken($pengguna);
 
     $this->post(route('password.update'), [
-        'token'                 => $token,
-        'email'                 => 'reset@ft.unsur.ac.id',
-        'password'              => 'barusandi123',
+        'token' => $token,
+        'email' => 'reset@ft.unsur.ac.id',
+        'password' => 'barusandi123',
         'password_confirmation' => 'barusandi123',
     ])->assertSessionHasNoErrors();
 

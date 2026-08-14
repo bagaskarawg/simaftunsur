@@ -65,11 +65,11 @@ class KknPeserta extends Model
     public function labelStatus(): string
     {
         return match ($this->status) {
-            'terdaftar'         => 'Terdaftar',
-            'aktif'             => 'Aktif',
-            'selesai'           => 'Selesai',
+            'terdaftar' => 'Terdaftar',
+            'aktif' => 'Aktif',
+            'selesai' => 'Selesai',
             'mengundurkan_diri' => 'Mengundurkan Diri',
-            default             => ucfirst((string) $this->status),
+            default => ucfirst((string) $this->status),
         };
     }
 }

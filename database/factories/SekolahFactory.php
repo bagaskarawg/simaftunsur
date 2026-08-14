@@ -15,11 +15,11 @@ class SekolahFactory extends Factory
     public function definition(): array
     {
         return [
-            'nama'     => fake()->randomElement(['SMA Negeri', 'SMK Negeri', 'MA Negeri']).' '.fake()->numberBetween(1, 12).' '.fake()->randomElement(['Cianjur', 'Sukabumi', 'Bogor']),
-            'jenjang'  => fake()->randomElement(['SMA', 'SMK', 'MA']),
-            'kota'     => fake()->randomElement(['Cianjur', 'Sukabumi', 'Bogor', 'Bandung']),
-            'alamat'   => fake()->optional()->streetAddress(),
-            'kontak'   => fake()->optional()->numerify('08##########'),
+            'nama' => fake()->randomElement(['SMA Negeri', 'SMK Negeri', 'MA Negeri']).' '.fake()->numberBetween(1, 12).' '.fake()->randomElement(['Cianjur', 'Sukabumi', 'Bogor']),
+            'jenjang' => fake()->randomElement(['SMA', 'SMK', 'MA']),
+            'kota' => fake()->randomElement(['Cianjur', 'Sukabumi', 'Bogor', 'Bandung']),
+            'alamat' => fake()->optional()->streetAddress(),
+            'kontak' => fake()->optional()->numerify('08##########'),
         ];
     }
 }

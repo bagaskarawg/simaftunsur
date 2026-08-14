@@ -15,17 +15,17 @@ class BeasiswaKategoriFactory extends Factory
     public function definition(): array
     {
         return [
-            'kode'          => strtoupper(fake()->unique()->bothify('BEA-##??')),
-            'nama'          => fake()->randomElement([
+            'kode' => strtoupper(fake()->unique()->bothify('BEA-##??')),
+            'nama' => fake()->randomElement([
                 'Beasiswa KIP Kuliah',
                 'Subsidi UKT Fakultas Teknik',
                 'Beasiswa LLDIKTI Wilayah IV',
                 'Beasiswa Prestasi Akademik',
             ]),
             'jenis_bantuan' => fake()->randomElement(['ukt', 'biaya_hidup', 'total']),
-            'sumber_dana'   => fake()->randomElement(['ftunsur', 'lldikti', 'kemendikti']),
-            'aktif'         => true,
-            'keterangan'    => fake()->optional()->sentence(),
+            'sumber_dana' => fake()->randomElement(['ftunsur', 'lldikti', 'kemendikti']),
+            'aktif' => true,
+            'keterangan' => fake()->optional()->sentence(),
         ];
     }
 }

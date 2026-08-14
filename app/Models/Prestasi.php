@@ -51,9 +51,9 @@ class Prestasi extends Model
     public function labelJenis(): string
     {
         return match ($this->jenis) {
-            'akademik'     => 'Akademik',
+            'akademik' => 'Akademik',
             'non_akademik' => 'Non-akademik',
-            default        => ucfirst((string) $this->jenis),
+            default => ucfirst((string) $this->jenis),
         };
     }
 
@@ -61,11 +61,11 @@ class Prestasi extends Model
     public function labelTingkat(): string
     {
         return match ($this->tingkat) {
-            'lokal'         => 'Universitas/Fakultas',
-            'regional'      => 'Provinsi/Regional',
-            'nasional'      => 'Nasional',
+            'lokal' => 'Universitas/Fakultas',
+            'regional' => 'Provinsi/Regional',
+            'nasional' => 'Nasional',
             'internasional' => 'Internasional',
-            default         => ucfirst((string) $this->tingkat),
+            default => ucfirst((string) $this->tingkat),
         };
     }
 
@@ -77,7 +77,7 @@ class Prestasi extends Model
             'juara_2' => 'Juara 2',
             'juara_3' => 'Juara 3',
             'finalis' => 'Finalis/Peserta',
-            default   => null,
+            default => null,
         };
     }
 

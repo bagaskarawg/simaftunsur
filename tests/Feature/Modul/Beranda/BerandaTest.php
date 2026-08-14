@@ -14,20 +14,20 @@ beforeEach(function () {
 function eksekusiBeranda(): KlasterisasiEksekusi
 {
     return KlasterisasiEksekusi::create([
-        'k_terpilih'         => 3,
+        'k_terpilih' => 3,
         'metode_pemilihan_k' => 'otomatis (Silhouette tertinggi)',
-        'fitur_dipakai'      => ['ipk_rata_rata', 'tren'],
-        'skema_penskalaan'   => 'standard',
-        'jumlah_data'        => 30,
-        'silhouette'         => 0.51,
-        'davies_bouldin'     => 0.80,
-        'inertia'            => 12.0,
-        'evaluasi_k'         => [['k' => 3, 'inertia' => 12.0, 'silhouette' => 0.51, 'davies_bouldin' => 0.80]],
-        'profil_klaster'     => [
+        'fitur_dipakai' => ['ipk_rata_rata', 'tren'],
+        'skema_penskalaan' => 'standard',
+        'jumlah_data' => 30,
+        'silhouette' => 0.51,
+        'davies_bouldin' => 0.80,
+        'inertia' => 12.0,
+        'evaluasi_k' => [['k' => 3, 'inertia' => 12.0, 'silhouette' => 0.51, 'davies_bouldin' => 0.80]],
+        'profil_klaster' => [
             ['cluster' => 0, 'jumlah' => 12, 'centroid' => [], 'label_deskriptif' => 'Berprestasi'],
             ['cluster' => 1, 'jumlah' => 18, 'centroid' => [], 'label_deskriptif' => 'Perlu Pembinaan'],
         ],
-        'peringatan'         => [],
+        'peringatan' => [],
     ]);
 }
 

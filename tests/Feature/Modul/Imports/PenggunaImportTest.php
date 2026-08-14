@@ -29,7 +29,7 @@ it('mengimpor pengguna baru; kata sandi default bila kosong', function () use ($
         ['199002022010012002', 'Rina Marlina', 'rina@ft.unsur.ac.id', 'staf_wd3', 'rahasiabaru1'],
     ]);
 
-    $import = new PenggunaMassalImport();
+    $import = new PenggunaMassalImport;
     Excel::import($import, $path);
 
     expect(Pengguna::count())->toBe(2)
@@ -52,7 +52,7 @@ it('melaporkan baris dengan peran tidak valid', function () use ($header) {
         ['198001012005011009', 'Salah Peran', '', 'superuser', ''],
     ]);
 
-    $import = new PenggunaMassalImport();
+    $import = new PenggunaMassalImport;
     Excel::import($import, $path);
 
     expect(Pengguna::count())->toBe(0)
@@ -71,7 +71,7 @@ it('memperbarui pengguna yang NIP-nya sudah ada tanpa mengubah sandi', function 
         ['198001012005011001', 'Andi Updated', 'andi@ft.unsur.ac.id', 'kaprodi', ''],
     ]);
 
-    $import = new PenggunaMassalImport();
+    $import = new PenggunaMassalImport;
     Excel::import($import, $path);
 
     expect(Pengguna::count())->toBe(1)

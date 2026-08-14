@@ -38,7 +38,7 @@ it('mengagregasi ringkasan & rekap dengan benar', function () {
         ->toMatchArray([
             'total_mahasiswa' => 3,
             'mahasiswa_aktif' => 2,
-            'total_prestasi'  => 1,
+            'total_prestasi' => 1,
         ]);
 
     $prodi = $laporan->rekapProdi()->keyBy('kode');

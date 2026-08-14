@@ -17,12 +17,12 @@ class KknKelompokFactory extends Factory
     public function definition(): array
     {
         return [
-            'nama_kelompok'  => 'Kelompok '.fake()->unique()->numberBetween(1, 200),
-            'kkn_lokasi_id'  => KknLokasi::factory(),
-            'kkn_dpl_id'     => KknDpl::factory(),
+            'nama_kelompok' => 'Kelompok '.fake()->unique()->numberBetween(1, 200),
+            'kkn_lokasi_id' => KknLokasi::factory(),
+            'kkn_dpl_id' => KknDpl::factory(),
             'tahun_akademik' => fake()->randomElement(['2024/2025', '2025/2026']),
-            'status'         => fake()->randomElement(['persiapan', 'berjalan', 'selesai']),
-            'keterangan'     => fake()->optional()->sentence(),
+            'status' => fake()->randomElement(['persiapan', 'berjalan', 'selesai']),
+            'keterangan' => fake()->optional()->sentence(),
         ];
     }
 }

@@ -34,7 +34,7 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
 
     public function __construct()
     {
-        $this->hasil = new HasilImpor();
+        $this->hasil = new HasilImpor;
     }
 
     public function collection(Collection $baris): void
@@ -56,6 +56,7 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
                     'baris' => $nomorBaris,
                     'pesan' => collect($validator->errors()->all())->implode('; '),
                 ];
+
                 continue;
             }
 
@@ -65,6 +66,7 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
                     'baris' => $nomorBaris,
                     'pesan' => "Kode prodi \"{$data['prodi']}\" tidak terdaftar.",
                 ];
+
                 continue;
             }
 
@@ -85,16 +87,16 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
             Mahasiswa::updateOrCreate(
                 ['npm' => $data['npm']],
                 [
-                    'nama'             => $data['nama'],
-                    'nik'              => $data['nik'],
+                    'nama' => $data['nama'],
+                    'nik' => $data['nik'],
                     'program_studi_id' => $prodiId,
-                    'angkatan'         => $data['angkatan'],
-                    'semester_aktif'   => $data['semester_aktif'],
-                    'jenis_kelamin'    => $data['jenis_kelamin'],
-                    'status'           => $data['status'],
-                    'email'            => $data['email'],
-                    'nomor_telepon'    => $data['nomor_telepon'],
-                    'alamat'           => $data['alamat'],
+                    'angkatan' => $data['angkatan'],
+                    'semester_aktif' => $data['semester_aktif'],
+                    'jenis_kelamin' => $data['jenis_kelamin'],
+                    'status' => $data['status'],
+                    'email' => $data['email'],
+                    'nomor_telepon' => $data['nomor_telepon'],
+                    'alamat' => $data['alamat'],
                     'nomor_telepon_orang_tua' => $data['nomor_telepon_orang_tua'],
                 ],
             );
@@ -114,17 +116,17 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
             ->first(fn ($v) => $v !== null && $v !== '');
 
         return [
-            'npm'            => trim((string) ($cari(['npm', 'nim', 'nomor_pokok']) ?? '')),
-            'nama'           => trim((string) ($cari(['nama', 'nama_mahasiswa']) ?? '')),
-            'prodi'          => trim((string) ($cari(['prodi', 'program_studi', 'kode_prodi']) ?? '')),
-            'angkatan'       => is_numeric($cari(['angkatan', 'tahun_masuk'])) ? (int) $cari(['angkatan', 'tahun_masuk']) : null,
+            'npm' => trim((string) ($cari(['npm', 'nim', 'nomor_pokok']) ?? '')),
+            'nama' => trim((string) ($cari(['nama', 'nama_mahasiswa']) ?? '')),
+            'prodi' => trim((string) ($cari(['prodi', 'program_studi', 'kode_prodi']) ?? '')),
+            'angkatan' => is_numeric($cari(['angkatan', 'tahun_masuk'])) ? (int) $cari(['angkatan', 'tahun_masuk']) : null,
             'semester_aktif' => is_numeric($cari(['semester_aktif', 'semester'])) ? (int) $cari(['semester_aktif', 'semester']) : null,
-            'jenis_kelamin'  => $this->normalisasiJenisKelamin($cari(['jenis_kelamin', 'jk', 'gender'])),
-            'status'         => $this->normalisasiStatus($cari(['status', 'status_mahasiswa'])),
-            'email'          => ($e = trim((string) ($cari(['email', 'surel']) ?? ''))) !== '' ? $e : null,
-            'nomor_telepon'  => ($t = trim((string) ($cari(['nomor_telepon', 'no_telepon', 'hp', 'telepon']) ?? ''))) !== '' ? $t : null,
-            'nik'            => ($n = trim((string) ($cari(['nik', 'no_ktp', 'nomor_ktp']) ?? ''))) !== '' ? $n : null,
-            'alamat'         => ($a = trim((string) ($cari(['alamat', 'alamat_domisili']) ?? ''))) !== '' ? $a : null,
+            'jenis_kelamin' => $this->normalisasiJenisKelamin($cari(['jenis_kelamin', 'jk', 'gender'])),
+            'status' => $this->normalisasiStatus($cari(['status', 'status_mahasiswa'])),
+            'email' => ($e = trim((string) ($cari(['email', 'surel']) ?? ''))) !== '' ? $e : null,
+            'nomor_telepon' => ($t = trim((string) ($cari(['nomor_telepon', 'no_telepon', 'hp', 'telepon']) ?? ''))) !== '' ? $t : null,
+            'nik' => ($n = trim((string) ($cari(['nik', 'no_ktp', 'nomor_ktp']) ?? ''))) !== '' ? $n : null,
+            'alamat' => ($a = trim((string) ($cari(['alamat', 'alamat_domisili']) ?? ''))) !== '' ? $a : null,
             'nomor_telepon_orang_tua' => ($o = trim((string) ($cari([
                 'nomor_telepon_orang_tua', 'no_telepon_orang_tua', 'telepon_orang_tua', 'hp_orang_tua',
             ]) ?? ''))) !== '' ? $o : null,
@@ -141,8 +143,8 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
 
         return match (true) {
             in_array($v, ['l', 'laki', 'laki-laki', 'pria', 'male', 'm'], true) => 'L',
-            in_array($v, ['p', 'perempuan', 'wanita', 'female', 'f'], true)      => 'P',
-            default                                                              => null,
+            in_array($v, ['p', 'perempuan', 'wanita', 'female', 'f'], true) => 'P',
+            default => null,
         };
     }
 
@@ -165,17 +167,17 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
     protected function aturan(): array
     {
         return [
-            'npm'            => ['required', 'string', 'size:11'],
-            'nama'           => ['required', 'string', 'max:255'],
-            'prodi'          => ['required', 'string'],
-            'angkatan'       => ['required', 'integer', 'between:2000,2100'],
+            'npm' => ['required', 'string', 'size:11'],
+            'nama' => ['required', 'string', 'max:255'],
+            'prodi' => ['required', 'string'],
+            'angkatan' => ['required', 'integer', 'between:2000,2100'],
             'semester_aktif' => ['required', 'integer', 'between:1,14'],
-            'jenis_kelamin'  => ['required', 'in:L,P'],
-            'status'         => ['required', 'in:aktif,cuti,non_aktif,lulus,do'],
-            'email'          => ['nullable', 'email', 'max:255'],
-            'nomor_telepon'  => ['nullable', 'string', 'max:20'],
-            'nik'            => ['nullable', 'digits:16'],
-            'alamat'         => ['nullable', 'string', 'max:500'],
+            'jenis_kelamin' => ['required', 'in:L,P'],
+            'status' => ['required', 'in:aktif,cuti,non_aktif,lulus,do'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'nomor_telepon' => ['nullable', 'string', 'max:20'],
+            'nik' => ['nullable', 'digits:16'],
+            'alamat' => ['nullable', 'string', 'max:500'],
             'nomor_telepon_orang_tua' => ['nullable', 'string', 'max:20'],
         ];
     }
@@ -186,16 +188,16 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
     protected function pesan(): array
     {
         return [
-            'npm.required'           => 'Kolom NPM wajib diisi.',
-            'npm.size'               => 'NPM harus 11 karakter.',
-            'nama.required'          => 'Kolom nama wajib diisi.',
-            'prodi.required'         => 'Kolom prodi (kode) wajib diisi.',
-            'angkatan.between'       => 'Angkatan harus tahun 4 digit yang wajar.',
+            'npm.required' => 'Kolom NPM wajib diisi.',
+            'npm.size' => 'NPM harus 11 karakter.',
+            'nama.required' => 'Kolom nama wajib diisi.',
+            'prodi.required' => 'Kolom prodi (kode) wajib diisi.',
+            'angkatan.between' => 'Angkatan harus tahun 4 digit yang wajar.',
             'semester_aktif.between' => 'Semester aktif harus 1-14.',
-            'jenis_kelamin.in'       => 'Jenis kelamin harus L atau P (atau "laki-laki"/"perempuan").',
-            'status.in'              => 'Status harus salah satu: aktif, cuti, non_aktif, lulus, do.',
-            'email.email'            => 'Format email tidak valid.',
-            'nik.digits'             => 'NIK harus tepat 16 digit angka.',
+            'jenis_kelamin.in' => 'Jenis kelamin harus L atau P (atau "laki-laki"/"perempuan").',
+            'status.in' => 'Status harus salah satu: aktif, cuti, non_aktif, lulus, do.',
+            'email.email' => 'Format email tidak valid.',
+            'nik.digits' => 'NIK harus tepat 16 digit angka.',
         ];
     }
 }

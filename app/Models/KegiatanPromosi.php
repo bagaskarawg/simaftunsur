@@ -29,7 +29,7 @@ class KegiatanPromosi extends Model
     protected function casts(): array
     {
         return [
-            'tanggal'        => 'date',
+            'tanggal' => 'date',
             'jumlah_peminat' => 'integer',
         ];
     }

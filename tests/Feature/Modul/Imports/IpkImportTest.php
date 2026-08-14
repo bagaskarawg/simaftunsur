@@ -62,13 +62,13 @@ it('menimpa IPK yang sudah ada (upsert by mahasiswa+semester)', function () {
     $mahasiswa = Mahasiswa::factory()->untukProdi($this->prodi)->create();
 
     NilaiIpkSemester::create([
-        'mahasiswa_id'          => $mahasiswa->id,
-        'semester'              => 1,
-        'tahun_akademik'        => '2024/2025',
+        'mahasiswa_id' => $mahasiswa->id,
+        'semester' => 1,
+        'tahun_akademik' => '2024/2025',
         'semester_ganjil_genap' => 'ganjil',
-        'ipk'                   => 2.50,
-        'sks_diambil'           => 20,
-        'sks_lulus'             => 18,
+        'ipk' => 2.50,
+        'sks_diambil' => 20,
+        'sks_lulus' => 18,
     ]);
 
     $path = csvSementara([
@@ -121,7 +121,7 @@ it('mengimpor IPK massal dengan kolom NPM', function () {
         ['20200000002', 1, '2025/2026', 'ganjil', 3.20, 22, 20],
     ]);
 
-    $import = new IpkMassalImport();
+    $import = new IpkMassalImport;
     Excel::import($import, $path);
 
     expect($import->hasil->ditambah)->toBe(3);
@@ -139,7 +139,7 @@ it('melaporkan NPM yang tidak terdaftar', function () {
         ['99999999999', 1, '2025/2026', 'ganjil', 3.45, 22, 22], // NPM tidak terdaftar
     ]);
 
-    $import = new IpkMassalImport();
+    $import = new IpkMassalImport;
     Excel::import($import, $path);
 
     expect($import->hasil->ditambah)->toBe(1);
@@ -151,13 +151,13 @@ it('upsert massal: NPM+semester sama menimpa data lama', function () {
     $m = Mahasiswa::factory()->untukProdi($this->prodi)->create(['npm' => '20200000001']);
 
     NilaiIpkSemester::create([
-        'mahasiswa_id'          => $m->id,
-        'semester'              => 1,
-        'tahun_akademik'        => '2024/2025',
+        'mahasiswa_id' => $m->id,
+        'semester' => 1,
+        'tahun_akademik' => '2024/2025',
         'semester_ganjil_genap' => 'ganjil',
-        'ipk'                   => 2.00,
-        'sks_diambil'           => 20,
-        'sks_lulus'             => 18,
+        'ipk' => 2.00,
+        'sks_diambil' => 20,
+        'sks_lulus' => 18,
     ]);
 
     $path = csvSementara([
@@ -165,7 +165,7 @@ it('upsert massal: NPM+semester sama menimpa data lama', function () {
         ['20200000001', 1, '2025/2026', 'ganjil', 3.99, 24, 24],
     ]);
 
-    $import = new IpkMassalImport();
+    $import = new IpkMassalImport;
     Excel::import($import, $path);
 
     expect($import->hasil->ditimpa)->toBe(1);

@@ -47,10 +47,10 @@ class BeasiswaKategori extends Model
     public function labelJenisBantuan(): string
     {
         return match ($this->jenis_bantuan) {
-            'ukt'         => 'UKT',
+            'ukt' => 'UKT',
             'biaya_hidup' => 'Biaya Hidup',
-            'total'       => 'Total (UKT + Biaya Hidup)',
-            default       => ucfirst((string) $this->jenis_bantuan),
+            'total' => 'Total (UKT + Biaya Hidup)',
+            default => ucfirst((string) $this->jenis_bantuan),
         };
     }
 
@@ -58,10 +58,10 @@ class BeasiswaKategori extends Model
     public function labelSumberDana(): string
     {
         return match ($this->sumber_dana) {
-            'ftunsur'    => 'FT UNSUR',
-            'lldikti'    => 'LLDIKTI',
+            'ftunsur' => 'FT UNSUR',
+            'lldikti' => 'LLDIKTI',
             'kemendikti' => 'Kemendikti',
-            default      => strtoupper((string) $this->sumber_dana),
+            default => strtoupper((string) $this->sumber_dana),
         };
     }
 }

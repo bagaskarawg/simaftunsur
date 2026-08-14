@@ -31,19 +31,19 @@ class BackupController extends Controller
         $data = [
             'meta' => [
                 'aplikasi' => 'SIMAFTUNSUR',
-                'dicetak'  => now()->toIso8601String(),
-                'oleh'     => $request->user()?->nama,
+                'dicetak' => now()->toIso8601String(),
+                'oleh' => $request->user()?->nama,
             ],
-            'program_studi'         => ProgramStudi::all()->toArray(),
-            'mahasiswa'             => Mahasiswa::all()->toArray(),
-            'nilai_ipk_semester'    => NilaiIpkSemester::all()->toArray(),
-            'prestasi'              => Prestasi::all()->toArray(),
-            'tracer_study'          => TracerStudy::all()->toArray(),
-            'kegiatan_promosi'      => KegiatanPromosi::all()->toArray(),
+            'program_studi' => ProgramStudi::all()->toArray(),
+            'mahasiswa' => Mahasiswa::all()->toArray(),
+            'nilai_ipk_semester' => NilaiIpkSemester::all()->toArray(),
+            'prestasi' => Prestasi::all()->toArray(),
+            'tracer_study' => TracerStudy::all()->toArray(),
+            'kegiatan_promosi' => KegiatanPromosi::all()->toArray(),
             'klasterisasi_eksekusi' => KlasterisasiEksekusi::all()->toArray(),
-            'klasterisasi_anggota'  => KlasterisasiAnggota::all()->toArray(),
-            'pengaturan'            => Pengaturan::all()->toArray(),
-            'pengguna'              => Pengguna::all()
+            'klasterisasi_anggota' => KlasterisasiAnggota::all()->toArray(),
+            'pengaturan' => Pengaturan::all()->toArray(),
+            'pengguna' => Pengguna::all()
                 ->map(fn ($p) => $p->only(['id', 'nip', 'nama', 'email', 'peran']))
                 ->toArray(),
         ];

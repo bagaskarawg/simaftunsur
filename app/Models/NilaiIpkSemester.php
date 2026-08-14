@@ -30,10 +30,10 @@ class NilaiIpkSemester extends Model
     protected function casts(): array
     {
         return [
-            'semester'    => 'integer',
-            'ipk'         => 'decimal:2',
+            'semester' => 'integer',
+            'ipk' => 'decimal:2',
             'sks_diambil' => 'integer',
-            'sks_lulus'   => 'integer',
+            'sks_lulus' => 'integer',
         ];
     }
 

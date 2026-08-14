@@ -20,12 +20,12 @@ class PeranSeeder extends Seeder
     {
         // Metadata peran (nama & deskripsi ramah-pengguna).
         $meta = [
-            'admin'         => ['Administrator', 'Manajemen sistem, pengguna & hak akses, konfigurasi.', true, true],
-            'wd3'           => ['Wakil Dekan III', 'Konsumen utama dashboard hasil klasterisasi & laporan.', false, false],
-            'staf_wd3'      => ['Staf WD III', 'Kelola data mahasiswa & IPK; menjalankan klasterisasi.', false, false],
-            'kaprodi'       => ['Ketua Program Studi', 'Monitoring IPK mahasiswa (read-only).', false, false],
-            'staf_prodi'    => ['Staf Prodi', 'Perbarui prestasi akademik & non-akademik.', false, false],
-            'wakil_rektor_3'=> ['Wakil Rektor III', 'Akses laporan tingkat universitas.', false, false],
+            'admin' => ['Administrator', 'Manajemen sistem, pengguna & hak akses, konfigurasi.', true, true],
+            'wd3' => ['Wakil Dekan III', 'Konsumen utama dashboard hasil klasterisasi & laporan.', false, false],
+            'staf_wd3' => ['Staf WD III', 'Kelola data mahasiswa & IPK; menjalankan klasterisasi.', false, false],
+            'kaprodi' => ['Ketua Program Studi', 'Monitoring IPK mahasiswa (read-only).', false, false],
+            'staf_prodi' => ['Staf Prodi', 'Perbarui prestasi akademik & non-akademik.', false, false],
+            'wakil_rektor_3' => ['Wakil Rektor III', 'Akses laporan tingkat universitas.', false, false],
         ];
 
         // Peta izin dari config (untuk 5 peran lama).

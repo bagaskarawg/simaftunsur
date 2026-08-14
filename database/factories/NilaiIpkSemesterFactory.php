@@ -19,14 +19,14 @@ class NilaiIpkSemesterFactory extends Factory
         $sksDiambil = fake()->numberBetween(18, 24);
 
         return [
-            'mahasiswa_id'           => Mahasiswa::factory(),
-            'semester'               => $semester,
-            'tahun_akademik'         => '2025/2026',
-            'semester_ganjil_genap'  => $semester % 2 === 1 ? 'ganjil' : 'genap',
-            'ipk'                    => $this->ipkDistribusiNormal(3.0, 0.4),
-            'sks_diambil'            => $sksDiambil,
+            'mahasiswa_id' => Mahasiswa::factory(),
+            'semester' => $semester,
+            'tahun_akademik' => '2025/2026',
+            'semester_ganjil_genap' => $semester % 2 === 1 ? 'ganjil' : 'genap',
+            'ipk' => $this->ipkDistribusiNormal(3.0, 0.4),
+            'sks_diambil' => $sksDiambil,
             // SKS lulus tidak boleh melebihi SKS diambil.
-            'sks_lulus'              => fake()->numberBetween(max(0, $sksDiambil - 6), $sksDiambil),
+            'sks_lulus' => fake()->numberBetween(max(0, $sksDiambil - 6), $sksDiambil),
         ];
     }
 

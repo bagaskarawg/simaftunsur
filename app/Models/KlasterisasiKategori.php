@@ -34,7 +34,7 @@ class KlasterisasiKategori extends Model
     {
         return [
             'urutan' => 'integer',
-            'aktif'  => 'boolean',
+            'aktif' => 'boolean',
         ];
     }
 

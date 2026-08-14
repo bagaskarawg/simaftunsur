@@ -35,7 +35,7 @@ class BeasiswaPenerima extends Model
     protected function casts(): array
     {
         return [
-            'nominal'    => 'decimal:2',
+            'nominal' => 'decimal:2',
             'tanggal_sk' => 'date',
         ];
     }
@@ -64,13 +64,13 @@ class BeasiswaPenerima extends Model
     public function labelStatus(): string
     {
         return match ($this->status) {
-            'diusulkan'    => 'Diusulkan',
+            'diusulkan' => 'Diusulkan',
             'diverifikasi' => 'Diverifikasi',
-            'ditetapkan'   => 'Ditetapkan',
-            'ditolak'      => 'Ditolak',
-            'selesai'      => 'Selesai',
-            'dibekukan'    => 'Dibekukan',
-            default        => ucfirst((string) $this->status),
+            'ditetapkan' => 'Ditetapkan',
+            'ditolak' => 'Ditolak',
+            'selesai' => 'Selesai',
+            'dibekukan' => 'Dibekukan',
+            default => ucfirst((string) $this->status),
         };
     }
 

@@ -30,12 +30,12 @@ class KlasterisasiAnggota extends Model
     protected function casts(): array
     {
         return [
-            'cluster'           => 'integer',
-            'fitur_nilai'       => 'array',
-            'fitur_terskala'    => 'array',
+            'cluster' => 'integer',
+            'fitur_nilai' => 'array',
+            'fitur_terskala' => 'array',
             'jarak_ke_centroid' => 'float',
-            'pca_x'             => 'float',
-            'pca_y'             => 'float',
+            'pca_x' => 'float',
+            'pca_y' => 'float',
         ];
     }
 

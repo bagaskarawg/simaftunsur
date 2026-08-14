@@ -22,12 +22,12 @@ class KknPesertaFactory extends Factory
 
         return [
             'kkn_kelompok_id' => KknKelompok::factory(),
-            'mahasiswa_id'    => Mahasiswa::factory(),
-            'jabatan'         => fake()->randomElement(['ketua', 'sekretaris', 'bendahara', 'anggota', 'anggota', 'anggota']),
-            'status'          => $status,
-            'nilai_akhir'     => $nilai,
-            'nilai_huruf'     => $nilai === null ? null : self::hurufDari($nilai),
-            'catatan'         => fake()->optional()->sentence(),
+            'mahasiswa_id' => Mahasiswa::factory(),
+            'jabatan' => fake()->randomElement(['ketua', 'sekretaris', 'bendahara', 'anggota', 'anggota', 'anggota']),
+            'status' => $status,
+            'nilai_akhir' => $nilai,
+            'nilai_huruf' => $nilai === null ? null : self::hurufDari($nilai),
+            'catatan' => fake()->optional()->sentence(),
         ];
     }
 
@@ -41,7 +41,7 @@ class KknPesertaFactory extends Factory
             $nilai >= 70 => 'B',
             $nilai >= 65 => 'B-',
             $nilai >= 60 => 'C+',
-            default      => 'C',
+            default => 'C',
         };
     }
 }

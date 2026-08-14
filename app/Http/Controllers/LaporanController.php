@@ -23,12 +23,12 @@ class LaporanController extends Controller
 
         $pdf = Pdf::loadView('laporan.pdf', [
             'ringkasan' => $laporan->ringkasan(),
-            'prodi'     => $laporan->rekapProdi(),
-            'status'    => $laporan->rekapStatus(),
-            'tracer'    => $laporan->rekapTracer(),
-            'tingkat'   => $laporan->rekapPrestasiTingkat(),
-            'dicetak'   => now()->format('d-m-Y H:i'),
-            'oleh'      => $request->user()?->nama,
+            'prodi' => $laporan->rekapProdi(),
+            'status' => $laporan->rekapStatus(),
+            'tracer' => $laporan->rekapTracer(),
+            'tingkat' => $laporan->rekapPrestasiTingkat(),
+            'dicetak' => now()->format('d-m-Y H:i'),
+            'oleh' => $request->user()?->nama,
         ])->setPaper('a4', 'portrait');
 
         return $pdf->download('laporan-kemahasiswaan.pdf');

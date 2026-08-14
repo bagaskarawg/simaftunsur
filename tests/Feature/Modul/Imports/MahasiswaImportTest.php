@@ -40,7 +40,7 @@ it('mengimpor mahasiswa baru, memetakan prodi, dan menormalkan jenis kelamin/sta
         ['20200000002', 'Siti Aminah', 'tif', 2021, 3, 'perempuan', '', '', ''],
     ]);
 
-    $import = new MahasiswaMassalImport();
+    $import = new MahasiswaMassalImport;
     Excel::import($import, $path);
 
     expect(Mahasiswa::count())->toBe(2)
@@ -65,7 +65,7 @@ it('melaporkan baris dengan kode prodi tidak terdaftar atau NPM invalid', functi
         ['123', 'Pendek', 'TIF', 2020, 5, 'L', 'aktif', '', ''],       // npm bukan 11 char
     ]);
 
-    $import = new MahasiswaMassalImport();
+    $import = new MahasiswaMassalImport;
     Excel::import($import, $path);
 
     expect(Mahasiswa::count())->toBe(0)
@@ -84,7 +84,7 @@ it('memperbarui mahasiswa yang NPM-nya sudah ada (upsert)', function () use ($he
         ['20200000001', 'Nama Baru', 'TIF', 2020, 6, 'L', 'aktif', '', ''],
     ]);
 
-    $import = new MahasiswaMassalImport();
+    $import = new MahasiswaMassalImport;
     Excel::import($import, $path);
 
     expect(Mahasiswa::count())->toBe(1)

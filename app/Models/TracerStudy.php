@@ -31,9 +31,9 @@ class TracerStudy extends Model
     protected function casts(): array
     {
         return [
-            'tahun_lulus'       => 'integer',
+            'tahun_lulus' => 'integer',
             'masa_tunggu_bulan' => 'integer',
-            'tanggal_isi'       => 'date',
+            'tanggal_isi' => 'date',
         ];
     }
 
@@ -51,11 +51,11 @@ class TracerStudy extends Model
     public function labelStatus(): string
     {
         return match ($this->status_pekerjaan) {
-            'bekerja'       => 'Bekerja',
-            'wirausaha'     => 'Wirausaha',
-            'lanjut_studi'  => 'Lanjut Studi',
+            'bekerja' => 'Bekerja',
+            'wirausaha' => 'Wirausaha',
+            'lanjut_studi' => 'Lanjut Studi',
             'belum_bekerja' => 'Belum Bekerja',
-            default         => ucfirst((string) $this->status_pekerjaan),
+            default => ucfirst((string) $this->status_pekerjaan),
         };
     }
 
@@ -64,10 +64,10 @@ class TracerStudy extends Model
     {
         return match ($this->relevansi) {
             'sangat_relevan' => 'Sangat Relevan',
-            'relevan'        => 'Relevan',
+            'relevan' => 'Relevan',
             'kurang_relevan' => 'Kurang Relevan',
-            'tidak_relevan'  => 'Tidak Relevan',
-            default          => null,
+            'tidak_relevan' => 'Tidak Relevan',
+            default => null,
         };
     }
 }
