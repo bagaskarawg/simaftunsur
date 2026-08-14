@@ -93,6 +93,18 @@ class SertifikatBahasa extends Model
     }
 
     /**
+     * Skor asli untuk ditampilkan, mengikuti kelaziman penulisan tiap tes:
+     * IELTS & TOEFL iBT skala baru memakai satu desimal (mis. "5,5"),
+     * sedangkan TOEFL ITP & TOEIC bilangan bulat (mis. "606").
+     */
+    public function skorTampil(): string
+    {
+        $desimal = (int) config("bahasa.tes.{$this->jenis_tes}.desimal", 0);
+
+        return number_format((float) $this->skor_asli, $desimal, ',', '');
+    }
+
+    /**
      * Nilai fitur F8 dari sertifikat ini: urutan CEFR + posisi dalam band.
      * Contoh: B1 (urutan 3) pada posisi 0,49 menghasilkan 3,49.
      */

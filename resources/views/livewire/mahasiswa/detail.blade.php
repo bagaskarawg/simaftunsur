@@ -817,16 +817,23 @@ class extends Component {
                                     {{ $sb->penyelenggara }}{{ $sb->tanggal_tes ? ' · '.$sb->tanggal_tes->format('d/m/Y') : '' }}
                                 </p>
                             </x-data-table.cell>
-                            <x-data-table.cell compact align="right" tabular>
-                                {{ rtrim(rtrim(number_format($sb->skor_asli, 1, ',', ''), '0'), ',') }}
-                            </x-data-table.cell>
+                            <x-data-table.cell compact align="right" tabular>{{ $sb->skorTampil() }}</x-data-table.cell>
                             <x-data-table.cell compact>
                                 <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium {{ $kelasCefr[$sb->level_cefr] ?? 'bg-slate-100 text-slate-600' }}">{{ $sb->level_cefr }}</span>
                                 @if ($dipakai)
                                     <span class="ml-1 text-[11px] font-medium text-primary-700">dipakai</span>
                                 @endif
                             </x-data-table.cell>
-                            <x-data-table.cell compact align="right" tabular>{{ number_format($sb->nilaiFitur(), 2, ',', '') }}</x-data-table.cell>
+                            {{-- Sertifikat kedaluwarsa tidak dipakai sebagai fitur; nilainya
+                                 diredupkan & dicoret agar tidak terbaca sebagai skor yang berlaku. --}}
+                            <x-data-table.cell compact align="right" tabular>
+                                @if ($sb->masihBerlaku())
+                                    {{ number_format($sb->nilaiFitur(), 2, ',', '') }}
+                                @else
+                                    <span class="text-slate-400 line-through"
+                                          title="Tidak dihitung karena sertifikat sudah kedaluwarsa">{{ number_format($sb->nilaiFitur(), 2, ',', '') }}</span>
+                                @endif
+                            </x-data-table.cell>
                             <x-data-table.cell compact>
                                 @if ($sb->masihBerlaku())
                                     <span class="text-slate-600">{{ optional($sb->tanggalKedaluwarsa())->format('d/m/Y') }}</span>

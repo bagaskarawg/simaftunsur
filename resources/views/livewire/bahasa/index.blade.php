@@ -289,7 +289,7 @@ class extends Component
                                     <p class="font-mono text-[11px] text-slate-500">{{ $s->mahasiswa?->npm }}</p>
                                 </td>
                                 <td class="py-2 pr-3 text-slate-600">{{ $s->labelJenis() }}</td>
-                                <td class="py-2 pr-3 text-right font-mono text-slate-900">{{ rtrim(rtrim(number_format($s->skor_asli, 1, ',', ''), '0'), ',') }}</td>
+                                <td class="py-2 pr-3 text-right font-mono text-slate-900">{{ $s->skorTampil() }}</td>
                                 <td class="py-2 pr-3">
                                     <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium {{ $kelasCefr[$s->level_cefr] ?? 'bg-slate-100 text-slate-600' }}">{{ $s->level_cefr }}</span>
                                 </td>
