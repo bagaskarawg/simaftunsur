@@ -6,14 +6,16 @@ use App\Models\KegiatanKemahasiswaan;
 use App\Models\Mahasiswa;
 use App\Models\PengabdianHibah;
 use App\Models\Prestasi;
+use App\Models\SertifikatBahasa;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Seeder DEMO profil klasterisasi — membangkitkan data 7 fitur (F1–F7) untuk
+ * Seeder DEMO profil klasterisasi — membangkitkan data 8 fitur (F1–F8) untuk
  * mahasiswa aktif dengan sebaran 2 DIMENSI: akademik (IPK) × non-akademik
- * (prestasi/kegiatan/pengabdian).
+ * (prestasi/kegiatan/pengabdian), ditambah sertifikat bahasa (F8) yang sengaja
+ * hanya dimiliki sebagian mahasiswa.
  *
  * ⚠️ DATA SIMULASI — bukan nilai riil (berkas PMB tak memuat IPK maupun catatan
  * SKKM). Tujuannya agar klasterisasi K-Means dapat didemonstrasikan dengan
@@ -42,6 +44,7 @@ class ProfilKlasterDemoSeeder extends Seeder
     {
         $this->seedEkonomi();
         $this->seedIpk();
+        $this->seedBahasa();
 
         // Non-akademik: hanya sekali (guard) agar tidak menggandakan saat re-seed.
         if (Prestasi::query()->exists()
@@ -67,7 +70,7 @@ class ProfilKlasterDemoSeeder extends Seeder
         $b = $id % 100;
 
         [$aka, $non] = match (true) {
-            $b < 8  => ['T', 'T'],   // 8%  IPK tinggi  + non-ak tinggi  (bintang)
+            $b < 8 => ['T', 'T'],   // 8%  IPK tinggi  + non-ak tinggi  (bintang)
             $b < 18 => ['T', 'S'],   // 10% IPK tinggi  + non-ak sedang
             $b < 32 => ['T', 'R'],   // 14% IPK tinggi  + non-ak rendah  (edge)
             $b < 42 => ['S', 'T'],   // 10% IPK sedang  + non-ak tinggi  (edge)
@@ -174,7 +177,7 @@ class ProfilKlasterDemoSeeder extends Seeder
     }
 
     /**
-     * @return array{0: float, 1: float, 2: float}  [dasarIpk, tren, simpanganDerau]
+     * @return array{0: float, 1: float, 2: float} [dasarIpk, tren, simpanganDerau]
      */
     private function parameterIpk(string $tier, int $id): array
     {
@@ -185,6 +188,153 @@ class ProfilKlasterDemoSeeder extends Seeder
             'S' => [3.05 + $goyang, 0.005, 0.13],
             default => [2.45 + $goyang, -0.010, 0.15],
         };
+    }
+
+    /* ===================== BLOK BAHASA (F8) ===================== */
+
+    /**
+     * Sertifikat bahasa DEMO — sumber Skor Bahasa (fitur F8).
+     *
+     * Sengaja TIDAK diberikan kepada seluruh mahasiswa: hanya sekitar 45% yang
+     * memiliki sertifikat, meniru kondisi nyata di lapangan yang sebagian besar
+     * mahasiswanya belum pernah mengikuti tes terstandar. Sisanya akan bernilai
+     * A1 hasil imputasi dan ditandai demikian oleh pipeline — inilah kondisi
+     * yang memang harus dilaporkan apa adanya pada naskah.
+     *
+     * Sekitar 10% sertifikat sengaja dibuat KEDALUWARSA (di luar masa berlaku
+     * 24 bulan) agar jalur pengabaian sertifikat lewat masa berlaku ikut
+     * terperagakan.
+     *
+     * Idempoten: dilewati bila tabel sudah terisi.
+     */
+    private function seedBahasa(): void
+    {
+        if (SertifikatBahasa::query()->exists()) {
+            $this->command?->warn('ProfilKlasterDemo: sertifikat bahasa sudah ada — dilewati.');
+
+            return;
+        }
+
+        $sekarang = Carbon::now();
+        $masaBerlaku = (int) config('bahasa.masa_berlaku_bulan', 24);
+        $penyangga = [];
+        $jumlah = 0;
+        $kedaluwarsa = 0;
+
+        Mahasiswa::query()
+            ->where('status', 'aktif')
+            ->select(['id'])
+            ->orderBy('id')
+            ->chunk(500, function ($kelompok) use (&$penyangga, &$jumlah, &$kedaluwarsa, $sekarang, $masaBerlaku) {
+                foreach ($kelompok as $mhs) {
+                    $tier = $this->tierBahasa($mhs->id);
+                    if ($tier === null) {
+                        continue;   // Tanpa sertifikat → nanti diimputasi A1.
+                    }
+
+                    [$jenis, $skor] = $this->skorBahasa($tier);
+                    $konversi = SertifikatBahasa::konversiCefr($jenis, $skor);
+                    if ($konversi === null) {
+                        continue;   // Jenis tes tanpa tabel resmi tidak di-seed.
+                    }
+
+                    // ~10% dibuat kedaluwarsa agar jalur masa berlaku teruji.
+                    $lewatMasa = ($mhs->id % 10) === 3;
+                    $tanggal = $lewatMasa
+                        ? $sekarang->copy()->subMonths($masaBerlaku + mt_rand(1, 10))
+                        : $sekarang->copy()->subMonths(mt_rand(1, $masaBerlaku - 1));
+                    $lewatMasa && $kedaluwarsa++;
+
+                    $penyangga[] = [
+                        'mahasiswa_id' => $mhs->id,
+                        'jenis_tes' => $jenis,
+                        'skor_asli' => $skor,
+                        'level_cefr' => $konversi['level'],
+                        'posisi_band' => $konversi['posisi'],
+                        'tanggal_tes' => $tanggal->toDateString(),
+                        'penyelenggara' => 'UPT Bahasa UNSUR (demo)',
+                        'nomor_sertifikat' => 'BHS-'.str_pad((string) $mhs->id, 6, '0', STR_PAD_LEFT),
+                        'created_at' => $sekarang,
+                        'updated_at' => $sekarang,
+                    ];
+                    $jumlah++;
+
+                    if (count($penyangga) >= 800) {
+                        DB::table('sertifikat_bahasa')->insert($penyangga);
+                        $penyangga = [];
+                    }
+                }
+            });
+
+        if ($penyangga !== []) {
+            DB::table('sertifikat_bahasa')->insert($penyangga);
+        }
+
+        $this->command?->info(
+            "Sertifikat bahasa demo: {$jumlah} sertifikat ({$kedaluwarsa} kedaluwarsa); "
+            .'mahasiswa tanpa sertifikat akan diimputasi A1.'
+        );
+    }
+
+    /**
+     * Tier kemampuan bahasa berdasarkan id — mengembalikan null bila mahasiswa
+     * TIDAK memiliki sertifikat (mayoritas). Sengaja memakai pembagi berbeda
+     * (id % 20) dari matriks profil akademik (id % 100) agar kemampuan bahasa
+     * tidak berkorelasi sempurna dengan tier akademik, sebagaimana kenyataannya.
+     */
+    private function tierBahasa(int $id): ?string
+    {
+        return match ($id % 20) {
+            0, 1, 2 => 'T',                     // 15% mahir
+            3, 4, 5, 6, 7, 8 => 'S',            // 30% menengah
+            9 => 'R',                           //  5% dasar
+            default => null,                    // 50% tanpa sertifikat
+        };
+    }
+
+    /**
+     * Pilih jenis tes & skor acak yang wajar untuk suatu tier.
+     * Sebaran jenis tes meniru kelaziman kampus: TOEFL ITP paling banyak,
+     * disusul TOEIC, lalu IELTS dan TOEFL iBT yang relatif jarang.
+     *
+     * @return array{0:string,1:float}
+     */
+    private function skorBahasa(string $tier): array
+    {
+        $undian = mt_rand(1, 100);
+        $jenis = match (true) {
+            $undian <= 55 => 'toefl_itp',
+            $undian <= 80 => 'toeic_lr',
+            $undian <= 92 => 'ielts',
+            default => 'toefl_ibt',
+        };
+
+        // Rentang skor per (jenis, tier) — dipilih agar jatuh pada band CEFR
+        // yang sesuai maksud tier-nya.
+        $skor = match ($jenis) {
+            'toefl_itp' => match ($tier) {
+                'T' => mt_rand(543, 626),        // B2
+                'S' => mt_rand(460, 542),        // B1
+                default => mt_rand(400, 459),    // A2
+            },
+            'toeic_lr' => match ($tier) {
+                'T' => mt_rand(785, 944),        // B2
+                'S' => mt_rand(550, 784),        // B1
+                default => mt_rand(300, 549),    // A2
+            },
+            'ielts' => match ($tier) {
+                'T' => mt_rand(12, 16) / 2,      // 6.0–8.0 → B2/C1
+                'S' => mt_rand(10, 11) / 2,      // 5.0–5.5 → B1
+                default => mt_rand(7, 9) / 2,    // 3.5–4.5 → A2
+            },
+            default => match ($tier) {           // toefl_ibt (skala 0–120)
+                'T' => mt_rand(72, 94),          // B2
+                'S' => mt_rand(42, 71),          // B1
+                default => mt_rand(25, 41),      // A2
+            },
+        };
+
+        return [$jenis, (float) $skor];
     }
 
     /* =================== BLOK NON-AKADEMIK (F5–F7) =================== */
