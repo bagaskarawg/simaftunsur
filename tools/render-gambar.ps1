@@ -43,11 +43,14 @@ if (-not (Test-Path $jar) -or (Get-Item $jar).Length -lt 5MB) {
 }
 
 # --- 3. Render seluruh file .puml ------------------------------------
-Write-Host '[2/2] Merender seluruh diagram PlantUML (.puml) ke docs\gambar ...'
+# DPI dinaikkan dari bawaan 96 ke 150 (catatan sidang: "gambar diperbesar")
+# agar teks diagram tetap tajam saat dicetak pada naskah.
+$dpi = 150
+Write-Host "[2/2] Merender seluruh diagram PlantUML (.puml) ke docs\gambar (dpi $dpi) ..."
 $daftar = Get-ChildItem (Join-Path $akar 'docs\vp-import\*.puml') | Sort-Object Name
 foreach ($f in $daftar) {
     Write-Host "      - $($f.Name)"
-    & java -jar $jar -charset UTF-8 -tpng -o $keluar $f.FullName
+    & java -jar $jar -charset UTF-8 -tpng "-Sdpi=$dpi" -o $keluar $f.FullName
     if ($LASTEXITCODE -ne 0) { throw "PlantUML gagal merender $($f.Name)" }
 }
 

@@ -36,13 +36,16 @@ class ProgramStudi {
 class Mahasiswa {
   +id : Integer
   +npm : String
+  +nik : String
   +nama : String
   +program_studi_id : Integer
   +angkatan : Integer
   +semester_aktif : Integer
   +jenis_kelamin : String
   +status : String
-  +status_akhir : String
+  +alamat : String
+  +nomor_telepon : String
+  +nomor_telepon_orang_tua : String
   +ipkRataRata() : Float
   +ipkTerakhir() : Float
   +tren() : Float
@@ -50,6 +53,21 @@ class Mahasiswa {
   +skorPrestasi() : Integer
   +skorKegiatan() : Integer
   +skorPengabdian() : Integer
+  +skorBahasa() : Float
+  +bahasaDiimputasi() : Boolean
+}
+
+class SertifikatBahasa {
+  +id : Integer
+  +mahasiswa_id : Integer
+  +jenis_tes : String
+  +skor_asli : Float
+  +level_cefr : String
+  +posisi_band : Float
+  +tanggal_tes : Date
+  +nilaiFitur() : Float
+  +masihBerlaku() : Boolean
+  +{static} konversiCefr(jenisTes : String, skor : Float) : Array
 }
 
 class NilaiIpkSemester {
@@ -69,6 +87,9 @@ class KlasterisasiEksekusi {
   +metode_pemilihan_k : String
   +fitur_dipakai : JSON
   +skema_penskalaan : String
+  +pembobotan : Boolean
+  +bobot_fitur : JSON
+  +bobot_blok : JSON
   +random_state : Integer
   +jumlah_data : Integer
   +silhouette : Float
@@ -88,6 +109,10 @@ class KlasterisasiKlaster {
   +jumlah_anggota : Integer
   +centroid : JSON
   +centroid_terskala : JSON
+  +skor_akademik : Float
+  +skor_non_akademik : Float
+  +skor_bahasa : Float
+  +skor_komposit : Float
   +interpretasi : String
 }
 
@@ -117,6 +142,7 @@ class KlasterisasiService <<service>> {
 
 ProgramStudi "1" -- "0..*" Mahasiswa : memiliki >
 Mahasiswa "1" -- "0..*" NilaiIpkSemester : mencatat >
+Mahasiswa "1" -- "0..*" SertifikatBahasa : memiliki >
 Mahasiswa "1" -- "0..*" KlasterisasiAnggota : dikelompokkan >
 KlasterisasiEksekusi "1" -- "0..*" KlasterisasiKlaster : menghasilkan >
 KlasterisasiEksekusi "1" -- "0..*" KlasterisasiAnggota : mencakup >
@@ -124,6 +150,7 @@ KlasterisasiKlaster "0..1" -- "0..*" KlasterisasiAnggota : mengelompokkan >
 Pengguna "0..1" -- "0..*" KlasterisasiEksekusi : menjalankan >
 
 KlasterisasiService ..> Mahasiswa : <<use>>
+KlasterisasiService ..> SertifikatBahasa : <<use>>
 KlasterisasiService ..> KlasterisasiEksekusi : <<use>>
 KlasterisasiService ..> KlasterisasiKlaster : <<use>>
 KlasterisasiService ..> KlasterisasiAnggota : <<use>>

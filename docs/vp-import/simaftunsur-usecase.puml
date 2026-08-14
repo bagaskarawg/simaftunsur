@@ -40,25 +40,27 @@ rectangle SIMAFTUNSUR {
     usecase "Masuk (Login)" as ucMasuk
     usecase "Mereset Kata Sandi" as ucReset
     usecase "Keluar (Logout)" as ucKeluar
-    usecase "Melihat Beranda" as ucBeranda
+    usecase "Melihat Dashboard Beranda" as ucBeranda
     usecase "Mengelola Profil Akun" as ucProfil
   }
   package "Data Mahasiswa" {
     usecase "Melihat Data Mahasiswa" as ucMhsLihat
     usecase "Mengelola Data Mahasiswa" as ucMhsKelola
     usecase "Mengimpor Data Mahasiswa (Excel)" as ucMhsImpor
+    usecase "Mengekspor Data Mahasiswa (CSV/PDF)" as ucMhsEkspor
     usecase "Mengelola Nilai IPK per Semester" as ucIpk
     usecase "Mengimpor IPK Massal (Excel)" as ucIpkImpor
   }
   package "Klasterisasi K-Means" {
     usecase "Menjalankan Klasterisasi K-Means" as ucKlasterJalan
-    usecase "Melihat Hasil Klasterisasi" as ucKlasterLihat
+    usecase "Melihat Dashboard Hasil Klasterisasi" as ucKlasterLihat
     usecase "Melihat Detail Klaster" as ucKlasterDetail
   }
   package "Penilaian Non-Akademik (SKKM)" {
     usecase "Mengelola Prestasi" as ucPrestasi
     usecase "Mengelola Kegiatan & Organisasi" as ucKegiatan
     usecase "Mengelola Pengabdian & Hibah" as ucPengabdian
+    usecase "Mengelola Sertifikat Bahasa" as ucBahasa
   }
   package "Penyaringan & Laporan" {
     usecase "Menyaring Kandidat Program (Beasiswa / Mawapres)" as ucSaring
@@ -88,6 +90,7 @@ user -- ucProfil
 ' --- Relasi extend / include ---
 ucReset ..> ucMasuk : <<extend>>
 ucMhsImpor ..> ucMhsKelola : <<extend>>
+ucMhsEkspor ..> ucMhsLihat : <<extend>>
 ucIpkImpor ..> ucIpk : <<extend>>
 ucKlasterDetail ..> ucKlasterLihat : <<extend>>
 ucLaporanE ..> ucLaporanL : <<extend>>
@@ -96,7 +99,9 @@ ucSaring ..> ucKlasterLihat : <<include>>
 ' --- Staf WD III: data mahasiswa/IPK + jalankan klasterisasi + penyaringan ---
 stafwd3 -- ucMhsKelola
 stafwd3 -- ucMhsImpor
+stafwd3 -- ucMhsEkspor
 stafwd3 -- ucIpk
+stafwd3 -- ucBahasa
 stafwd3 -- ucKlasterJalan
 stafwd3 -- ucKlasterLihat
 stafwd3 -- ucSaring
@@ -106,6 +111,7 @@ stafprodi -- ucMhsLihat
 stafprodi -- ucPrestasi
 stafprodi -- ucKegiatan
 stafprodi -- ucPengabdian
+stafprodi -- ucBahasa
 
 ' --- Kaprodi: monitoring (read-only) ---
 kaprodi -- ucMhsLihat
@@ -138,20 +144,24 @@ rectangle "SIMAFTUNSUR — Modul Klasterisasi & Data Mahasiswa" {
   usecase "Melihat Data Mahasiswa" as ucMhsLihat
   usecase "Mengelola Data Mahasiswa" as ucMhsKelola
   usecase "Mengimpor Data Mahasiswa (Excel)" as ucMhsImpor
+  usecase "Mengekspor Data Mahasiswa (CSV/PDF)" as ucMhsEkspor
   usecase "Mengelola Nilai IPK per Semester" as ucIpk
   usecase "Mengimpor IPK Massal (Excel)" as ucIpkImpor
+  usecase "Mengelola Sertifikat Bahasa" as ucBahasa
   usecase "Menjalankan Klasterisasi K-Means" as ucKlasterJalan
-  usecase "Melihat Hasil Klasterisasi" as ucKlasterLihat
+  usecase "Melihat Dashboard Hasil Klasterisasi" as ucKlasterLihat
   usecase "Melihat Detail Klaster" as ucKlasterDetail
 }
 
 ucMhsImpor ..> ucMhsKelola : <<extend>>
+ucMhsEkspor ..> ucMhsLihat : <<extend>>
 ucIpkImpor ..> ucIpk : <<extend>>
 ucKlasterDetail ..> ucKlasterLihat : <<extend>>
 
 stafwd3 -- ucMhsLihat
 stafwd3 -- ucMhsKelola
 stafwd3 -- ucIpk
+stafwd3 -- ucBahasa
 stafwd3 -- ucKlasterJalan
 stafwd3 -- ucKlasterLihat
 wd3 -- ucMhsLihat

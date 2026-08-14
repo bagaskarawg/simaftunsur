@@ -34,6 +34,7 @@ entity klasterisasi_kategori
 entity prestasi
 entity kegiatan_kemahasiswaan
 entity pengabdian_hibah
+entity sertifikat_bahasa
 entity beasiswa_kategori
 entity beasiswa_penerima
 entity kkn_lokasi
@@ -52,6 +53,7 @@ mahasiswa ||--o{ nilai_ipk_semester
 mahasiswa ||--o{ prestasi
 mahasiswa ||--o{ kegiatan_kemahasiswaan
 mahasiswa ||--o{ pengabdian_hibah
+mahasiswa ||--o{ sertifikat_bahasa
 mahasiswa ||--o{ beasiswa_penerima
 mahasiswa ||--o{ kkn_peserta
 mahasiswa ||--o{ tracer_study
@@ -84,6 +86,7 @@ entity mahasiswa {
   --
   * npm : varchar(11) <<UK>>
   * nama : varchar(255)
+  nik : char(16) <<UK>>
   * program_studi_id : bigint <<FK>>
   * angkatan : year
   * semester_aktif : tinyint
@@ -92,6 +95,8 @@ entity mahasiswa {
   status_akhir : enum (label lanjutan, BAB V)
   email : varchar(255)
   nomor_telepon : varchar(20)
+  alamat : text
+  nomor_telepon_orang_tua : varchar(20)
 }
 
 entity nilai_ipk_semester {
@@ -138,6 +143,9 @@ entity klasterisasi_eksekusi {
   * metode_pemilihan_k : varchar(255)
   * fitur_dipakai : json
   * skema_penskalaan : varchar(16)
+  * pembobotan : boolean
+  bobot_fitur : json
+  bobot_blok : json
   random_state : int
   versi_algoritma : varchar(255)
   kriteria_data : varchar(255)
@@ -162,6 +170,7 @@ entity klasterisasi_klaster {
   centroid_terskala : json
   skor_akademik : double
   skor_non_akademik : double
+  skor_bahasa : double
   skor_komposit : double
   ringkasan_profil : text
   interpretasi : text
@@ -255,9 +264,25 @@ entity pengabdian_hibah {
   keterangan : text
 }
 
+entity sertifikat_bahasa {
+  * id : bigint <<PK>>
+  --
+  * mahasiswa_id : bigint <<FK>>
+  * jenis_tes : enum(toefl_itp,toefl_ibt,toefl_ibt_2026,ielts,toeic_lr,toep,acept)
+  * skor_asli : decimal(6,1)
+  * level_cefr : enum(A1,A2,B1,B2,C1,C2)
+  * posisi_band : decimal(4,3)
+  * tanggal_tes : date
+  penyelenggara : varchar(255)
+  nomor_sertifikat : varchar(255)
+  berkas_bukti : varchar(255)
+  keterangan : text
+}
+
 mahasiswa ||--o{ prestasi : fk_prestasi_mhs
 mahasiswa ||--o{ kegiatan_kemahasiswaan : fk_kegiatan_mhs
 mahasiswa ||--o{ pengabdian_hibah : fk_pengabdian_mhs
+mahasiswa ||--o{ sertifikat_bahasa : fk_bahasa_mhs
 @enduml
 
 @startuml ERD-04-Beasiswa-KKN
