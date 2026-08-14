@@ -100,6 +100,45 @@ it('memakai level CEFR manual untuk tes tanpa tabel konversi resmi', function ()
     expect(SertifikatBahasa::first()->level_cefr)->toBe('B2');
 });
 
+it('menampilkan skor F8 dan sertifikat pada halaman detail mahasiswa', function () {
+    $this->actingAs(Pengguna::factory()->create(['peran' => 'staf_wd3']));
+
+    SertifikatBahasa::factory()->dengan('toefl_itp', 550)->create([
+        'mahasiswa_id' => $this->mahasiswa->id,
+        'tanggal_tes' => now()->subMonths(3)->toDateString(),
+    ]);
+
+    Volt::test('mahasiswa.detail', ['mahasiswa' => $this->mahasiswa->fresh()])
+        ->assertSee('Skor Bahasa (F8)')
+        ->assertSee('Sertifikat Bahasa')
+        ->assertSee('TOEFL ITP')
+        ->assertSee('B2')                       // hasil konversi 550 pada TOEFL ITP
+        ->assertSeeHtml('>dipakai</span>');     // penanda sertifikat yang jadi fitur
+});
+
+it('menyatakan belum terverifikasi bila mahasiswa tanpa sertifikat', function () {
+    $this->actingAs(Pengguna::factory()->create(['peran' => 'staf_wd3']));
+
+    Volt::test('mahasiswa.detail', ['mahasiswa' => $this->mahasiswa])
+        ->assertSee('Skor Bahasa (F8)')
+        ->assertSee('belum terverifikasi')
+        ->assertSee('Belum ada sertifikat bahasa tercatat.');
+});
+
+it('memberi peringatan bila seluruh sertifikat sudah kedaluwarsa', function () {
+    $this->actingAs(Pengguna::factory()->create(['peran' => 'staf_wd3']));
+
+    SertifikatBahasa::factory()->dengan('ielts', 7.0)->kedaluwarsa()->create([
+        'mahasiswa_id' => $this->mahasiswa->id,
+    ]);
+
+    Volt::test('mahasiswa.detail', ['mahasiswa' => $this->mahasiswa->fresh()])
+        ->assertSee('Kedaluwarsa')
+        ->assertSee('belum terverifikasi')
+        // Sertifikat kedaluwarsa tidak boleh ditandai sebagai yang dipakai.
+        ->assertDontSeeHtml('>dipakai</span>');
+});
+
 it('menolak peran tanpa izin melihat sertifikat bahasa', function () {
     // kaprodi tidak diberi izin bahasa.* pada config/peran.php.
     $this->actingAs(Pengguna::factory()->create(['peran' => 'kaprodi']));

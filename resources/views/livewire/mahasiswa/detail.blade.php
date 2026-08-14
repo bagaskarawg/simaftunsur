@@ -52,6 +52,7 @@ class extends Component {
             'kknPeserta.kelompok.lokasi',
             'kegiatanKemahasiswaan',
             'pengabdianHibah',
+            'sertifikatBahasa',
         ]);
     }
 
@@ -249,6 +250,21 @@ class extends Component {
         $skorPrestasi   = $mahasiswa->skorPrestasi();
         $skorKegiatan   = $mahasiswa->skorKegiatan();
         $skorPengabdian = $mahasiswa->skorPengabdian();
+
+        // Skor bahasa terverifikasi (fitur klasterisasi F8). Nilai terendah
+        // berarti BELUM TERVERIFIKASI, bukan kemampuan yang terbukti rendah.
+        $skorBahasa        = $mahasiswa->skorBahasa();
+        $sertifikatTerbaik = $mahasiswa->sertifikatBahasaTerbaik();
+        $bahasaDiimputasi  = $mahasiswa->bahasaDiimputasi();
+
+        $kelasCefr = [
+            'A1' => 'bg-slate-100 text-slate-600',
+            'A2' => 'bg-sky-50 text-sky-700',
+            'B1' => 'bg-blue-50 text-blue-700',
+            'B2' => 'bg-emerald-50 text-emerald-700',
+            'C1' => 'bg-violet-50 text-violet-700',
+            'C2' => 'bg-amber-50 text-amber-700',
+        ];
     @endphp
 
     <div class="mb-6">
@@ -309,11 +325,17 @@ class extends Component {
             hint="Standar deviasi IPK" />
     </section>
 
-    {{-- Skor SKKM non-akademik — fitur klasterisasi F5–F7 --}}
-    <section class="grid grid-cols-3 gap-4 mb-6">
+    {{-- Skor non-akademik & bahasa — fitur klasterisasi F5–F8 --}}
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <x-kpi-card label="Skor Prestasi (F5)" :value="$skorPrestasi" hint="total poin kejuaraan" />
         <x-kpi-card label="Skor Kegiatan (F6)" :value="$skorKegiatan" hint="organisasi, panitia, seminar" />
         <x-kpi-card label="Skor Pengabdian (F7)" :value="$skorPengabdian" hint="pengabdian & hibah/PKM" />
+        <x-kpi-card
+            label="Skor Bahasa (F8)"
+            :value="number_format($skorBahasa, 2, ',', '')"
+            :hint="$bahasaDiimputasi
+                ? 'belum terverifikasi'
+                : 'setara '.$sertifikatTerbaik->level_cefr.' ('.$sertifikatTerbaik->labelJenis().')'" />
     </section>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -746,6 +768,82 @@ class extends Component {
                         </tr>
                     @endforeach
                 </x-data-table>
+            @endif
+        </x-card>
+
+        {{-- Sertifikat Bahasa (F8) --}}
+        <x-card title="Sertifikat Bahasa"
+                :subtitle="$mahasiswa->sertifikatBahasa->count().' sertifikat · skor F8 '.number_format($skorBahasa, 2, ',', '')">
+            <x-slot:action>
+                @can('bahasa.lihat')
+                    <a href="{{ route('bahasa.index') }}" wire:navigate
+                       class="text-xs font-medium text-primary-700 hover:text-primary-900 hover:underline">Kelola modul →</a>
+                @endcan
+            </x-slot:action>
+
+            @if ($mahasiswa->sertifikatBahasa->isEmpty())
+                <div class="py-8 text-center">
+                    <p class="text-sm text-slate-500">Belum ada sertifikat bahasa tercatat.</p>
+                    <p class="mt-1 text-xs text-slate-400">
+                        Skor F8 diisi nilai terendah (A1) — artinya kemampuan bahasa
+                        <span class="font-medium">belum terverifikasi</span>, bukan terbukti rendah.
+                    </p>
+                </div>
+            @else
+                @if ($bahasaDiimputasi)
+                    <div class="mb-3 rounded-md bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
+                        Seluruh sertifikat sudah melewati masa berlaku
+                        ({{ config('bahasa.masa_berlaku_bulan') }} bulan sejak tanggal tes), sehingga tidak dipakai
+                        sebagai fitur klasterisasi. Skor F8 kembali ke nilai terendah — kemampuan bahasa
+                        <span class="font-medium">belum terverifikasi</span>.
+                    </div>
+                @endif
+
+                <x-data-table compact class="border-0 shadow-none rounded-none">
+                    <x-slot:head>
+                        <th>Jenis Tes</th>
+                        <th class="text-right">Skor</th>
+                        <th>Level CEFR</th>
+                        <th class="text-right">Skor F8</th>
+                        <th>Berlaku s.d.</th>
+                    </x-slot:head>
+
+                    @foreach ($mahasiswa->sertifikatBahasa as $sb)
+                        @php $dipakai = $sertifikatTerbaik && $sertifikatTerbaik->is($sb); @endphp
+                        <tr wire:key="bhs-{{ $sb->id }}" class="hover:bg-slate-50 {{ $dipakai ? 'bg-primary-50/40' : '' }}">
+                            <x-data-table.cell compact>
+                                <p class="font-medium text-slate-900">{{ $sb->labelJenis() }}</p>
+                                <p class="text-[11px] text-slate-500">
+                                    {{ $sb->penyelenggara }}{{ $sb->tanggal_tes ? ' · '.$sb->tanggal_tes->format('d/m/Y') : '' }}
+                                </p>
+                            </x-data-table.cell>
+                            <x-data-table.cell compact align="right" tabular>
+                                {{ rtrim(rtrim(number_format($sb->skor_asli, 1, ',', ''), '0'), ',') }}
+                            </x-data-table.cell>
+                            <x-data-table.cell compact>
+                                <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium {{ $kelasCefr[$sb->level_cefr] ?? 'bg-slate-100 text-slate-600' }}">{{ $sb->level_cefr }}</span>
+                                @if ($dipakai)
+                                    <span class="ml-1 text-[11px] font-medium text-primary-700">dipakai</span>
+                                @endif
+                            </x-data-table.cell>
+                            <x-data-table.cell compact align="right" tabular>{{ number_format($sb->nilaiFitur(), 2, ',', '') }}</x-data-table.cell>
+                            <x-data-table.cell compact>
+                                @if ($sb->masihBerlaku())
+                                    <span class="text-slate-600">{{ optional($sb->tanggalKedaluwarsa())->format('d/m/Y') }}</span>
+                                @else
+                                    <span class="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">Kedaluwarsa</span>
+                                @endif
+                            </x-data-table.cell>
+                        </tr>
+                    @endforeach
+                </x-data-table>
+
+                @if ($mahasiswa->sertifikatBahasa->count() > 1)
+                    <p class="mt-3 text-[11px] text-slate-500">
+                        Karena sertifikatnya lebih dari satu, yang menjadi fitur klasterisasi adalah level CEFR
+                        tertinggi di antara yang masih berlaku — ditandai pada kolom Level CEFR.
+                    </p>
+                @endif
             @endif
         </x-card>
 
