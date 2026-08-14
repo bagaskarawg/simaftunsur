@@ -17,13 +17,17 @@ class TemplateMahasiswaController extends Controller
     {
         abort_unless($request->user()?->can('mahasiswa.kelola'), 403);
 
-        $kolom = ['npm', 'nama', 'prodi', 'angkatan', 'semester_aktif', 'jenis_kelamin', 'status', 'email', 'nomor_telepon'];
+        $kolom = [
+            'npm', 'nama', 'nik', 'prodi', 'angkatan', 'semester_aktif', 'jenis_kelamin',
+            'status', 'email', 'nomor_telepon', 'alamat', 'nomor_telepon_orang_tua',
+        ];
 
         $kodeProdi = ProgramStudi::query()->orderBy('kode')->value('kode') ?? '55201';
 
         $contoh = [
-            ['20200000001', 'Budi Santoso', $kodeProdi, 2020, 7, 'L', 'aktif', 'budi@example.ac.id', '081234567890'],
-            ['20200000002', 'Siti Aminah', $kodeProdi, 2020, 7, 'P', 'aktif', '', ''],
+            ['20200000001', 'Budi Santoso', '3203010101010001', $kodeProdi, 2020, 7, 'L', 'aktif',
+                'budi@example.ac.id', '081234567890', 'Jl. Siliwangi No. 1, Cianjur', '081200000001'],
+            ['20200000002', 'Siti Aminah', '', $kodeProdi, 2020, 7, 'P', 'aktif', '', '', '', ''],
         ];
 
         return response()->streamDownload(function () use ($kolom, $contoh) {

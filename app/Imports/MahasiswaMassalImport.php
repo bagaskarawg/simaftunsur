@@ -13,13 +13,15 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
  * Impor data MAHASISWA secara massal dari satu file CSV/XLSX.
  *
  * Format kolom yang diharapkan (case-insensitive, baris pertama header):
- *   npm, nama, prodi, angkatan, semester_aktif, jenis_kelamin, status,
- *   email, nomor_telepon
+ *   npm, nama, nik, prodi, angkatan, semester_aktif, jenis_kelamin, status,
+ *   email, nomor_telepon, alamat, nomor_telepon_orang_tua
  *
  * Aturan:
  *  - `prodi` diisi KODE prodi (mis. 55201). Kode tidak terdaftar → baris gagal.
  *  - Upsert berdasarkan NPM: NPM yang sudah ada akan diperbarui (ditimpa).
- *  - `status` opsional, default "aktif". `email`/`nomor_telepon` opsional.
+ *  - `status` opsional, default "aktif". `email`/`nomor_telepon`, `nik`,
+ *    `alamat`, dan `nomor_telepon_orang_tua` opsional.
+ *  - `nik` harus 16 digit dan unik lintas mahasiswa; kosong disimpan NULL.
  *  - Baris yang gagal divalidasi dilewati & dilaporkan, tidak membatalkan
  *    baris lain yang valid.
  */
@@ -66,12 +68,25 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
                 continue;
             }
 
+            // NIK unik lintas mahasiswa — dicek manual karena baris ini bisa
+            // berupa pembaruan (upsert) atas NPM yang sama.
+            if ($data['nik'] !== null && Mahasiswa::where('nik', $data['nik'])
+                ->where('npm', '!=', $data['npm'])->exists()) {
+                $this->hasil->gagal[] = [
+                    'baris' => $nomorBaris,
+                    'pesan' => "NIK \"{$data['nik']}\" sudah terdaftar pada mahasiswa lain.",
+                ];
+
+                continue;
+            }
+
             $eksisting = Mahasiswa::where('npm', $data['npm'])->first();
 
             Mahasiswa::updateOrCreate(
                 ['npm' => $data['npm']],
                 [
                     'nama'             => $data['nama'],
+                    'nik'              => $data['nik'],
                     'program_studi_id' => $prodiId,
                     'angkatan'         => $data['angkatan'],
                     'semester_aktif'   => $data['semester_aktif'],
@@ -79,6 +94,8 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
                     'status'           => $data['status'],
                     'email'            => $data['email'],
                     'nomor_telepon'    => $data['nomor_telepon'],
+                    'alamat'           => $data['alamat'],
+                    'nomor_telepon_orang_tua' => $data['nomor_telepon_orang_tua'],
                 ],
             );
 
@@ -106,6 +123,11 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
             'status'         => $this->normalisasiStatus($cari(['status', 'status_mahasiswa'])),
             'email'          => ($e = trim((string) ($cari(['email', 'surel']) ?? ''))) !== '' ? $e : null,
             'nomor_telepon'  => ($t = trim((string) ($cari(['nomor_telepon', 'no_telepon', 'hp', 'telepon']) ?? ''))) !== '' ? $t : null,
+            'nik'            => ($n = trim((string) ($cari(['nik', 'no_ktp', 'nomor_ktp']) ?? ''))) !== '' ? $n : null,
+            'alamat'         => ($a = trim((string) ($cari(['alamat', 'alamat_domisili']) ?? ''))) !== '' ? $a : null,
+            'nomor_telepon_orang_tua' => ($o = trim((string) ($cari([
+                'nomor_telepon_orang_tua', 'no_telepon_orang_tua', 'telepon_orang_tua', 'hp_orang_tua',
+            ]) ?? ''))) !== '' ? $o : null,
         ];
     }
 
@@ -152,6 +174,9 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
             'status'         => ['required', 'in:aktif,cuti,non_aktif,lulus,do'],
             'email'          => ['nullable', 'email', 'max:255'],
             'nomor_telepon'  => ['nullable', 'string', 'max:20'],
+            'nik'            => ['nullable', 'digits:16'],
+            'alamat'         => ['nullable', 'string', 'max:500'],
+            'nomor_telepon_orang_tua' => ['nullable', 'string', 'max:20'],
         ];
     }
 
@@ -170,6 +195,7 @@ class MahasiswaMassalImport implements ToCollection, WithHeadingRow
             'jenis_kelamin.in'       => 'Jenis kelamin harus L atau P (atau "laki-laki"/"perempuan").',
             'status.in'              => 'Status harus salah satu: aktif, cuti, non_aktif, lulus, do.',
             'email.email'            => 'Format email tidak valid.',
+            'nik.digits'             => 'NIK harus tepat 16 digit angka.',
         ];
     }
 }

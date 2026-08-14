@@ -17,6 +17,7 @@ class extends Component {
 
     public string $npm = '';
     public string $nama = '';
+    public ?string $nik = null;
     public ?int $program_studi_id = null;
     public ?int $angkatan = null;
     public int $semester_aktif = 1;
@@ -25,6 +26,8 @@ class extends Component {
     public ?string $status_akhir = null;
     public ?string $email = null;
     public ?string $nomor_telepon = null;
+    public ?string $alamat = null;
+    public ?string $nomor_telepon_orang_tua = null;
     public ?int $penghasilan_orang_tua = null;
     public ?string $kategori_ekonomi = null;
     public ?string $pekerjaan_orang_tua = null;
@@ -35,9 +38,9 @@ class extends Component {
 
         $this->mahasiswa = $mahasiswa;
         $this->fill($mahasiswa->only([
-            'npm', 'nama', 'program_studi_id', 'angkatan',
+            'npm', 'nama', 'nik', 'program_studi_id', 'angkatan',
             'semester_aktif', 'jenis_kelamin', 'status', 'status_akhir',
-            'email', 'nomor_telepon',
+            'email', 'nomor_telepon', 'alamat', 'nomor_telepon_orang_tua',
             'penghasilan_orang_tua', 'kategori_ekonomi', 'pekerjaan_orang_tua',
         ]));
     }
@@ -55,6 +58,9 @@ class extends Component {
                 Rule::unique('mahasiswa', 'npm')->ignore($this->mahasiswa->id),
             ],
             'nama'             => ['required', 'string', 'min:3', 'max:120'],
+            'nik'              => ['nullable', 'digits:16',
+                Rule::unique('mahasiswa', 'nik')->ignore($this->mahasiswa->id),
+            ],
             'program_studi_id' => ['required', 'exists:program_studi,id'],
             'angkatan'         => ['required', 'integer', 'between:2000,'.now()->year],
             'semester_aktif'   => ['required', 'integer', 'between:1,14'],
@@ -63,6 +69,8 @@ class extends Component {
             'status_akhir'     => ['nullable', Rule::in(['lulus_tepat', 'lulus_terlambat', 'do'])],
             'email'            => ['nullable', 'email', 'max:160'],
             'nomor_telepon'    => ['nullable', 'string', 'max:20'],
+            'alamat'           => ['nullable', 'string', 'max:500'],
+            'nomor_telepon_orang_tua' => ['nullable', 'string', 'max:20'],
             'penghasilan_orang_tua' => ['nullable', 'integer', 'min:0', 'max:1000000000'],
             'kategori_ekonomi'      => ['nullable', Rule::in(['rendah', 'menengah', 'tinggi'])],
             'pekerjaan_orang_tua'   => ['nullable', 'string', 'max:120'],
@@ -72,6 +80,10 @@ class extends Component {
     public function simpan(): void
     {
         $data = $this->validate();
+
+        // NIK unik: string kosong harus disimpan sebagai NULL agar mahasiswa
+        // tanpa NIK tidak saling bentrok di indeks unique.
+        $data['nik'] = filled($data['nik'] ?? null) ? $data['nik'] : null;
 
         $this->mahasiswa->update($data);
 
@@ -131,6 +143,16 @@ class extends Component {
                         <input wire:model="nama" id="nama" type="text" maxlength="120"
                                class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20" />
                         @error('nama') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="nik" class="block text-sm font-medium text-slate-700 mb-1.5">
+                            NIK <span class="text-slate-400 font-normal">(opsional)</span>
+                        </label>
+                        <input wire:model="nik" id="nik" type="text" inputmode="numeric" maxlength="16"
+                               placeholder="16 digit sesuai KTP"
+                               class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-mono tabular-nums text-slate-900 placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20" />
+                        @error('nik') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
                 </div>
             </x-card>
@@ -211,6 +233,22 @@ class extends Component {
                         <input wire:model="nomor_telepon" id="telepon" type="tel"
                                class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20" />
                         @error('nomor_telepon') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div>
+                        <label for="telepon_ortu" class="block text-sm font-medium text-slate-700 mb-1.5">Nomor Telepon Orang Tua</label>
+                        <input wire:model="nomor_telepon_orang_tua" id="telepon_ortu" type="tel"
+                               placeholder="08xxxxxxxxxx"
+                               class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20" />
+                        @error('nomor_telepon_orang_tua') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div>
+                        <label for="alamat" class="block text-sm font-medium text-slate-700 mb-1.5">Alamat</label>
+                        <textarea wire:model="alamat" id="alamat" rows="3" maxlength="500"
+                                  placeholder="Alamat domisili"
+                                  class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"></textarea>
+                        @error('alamat') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
                 </div>
             </x-card>

@@ -22,6 +22,7 @@ class Mahasiswa extends Model
     protected $fillable = [
         'npm',
         'nama',
+        'nik',
         'program_studi_id',
         'angkatan',
         'semester_aktif',
@@ -30,6 +31,8 @@ class Mahasiswa extends Model
         'status_akhir',
         'email',
         'nomor_telepon',
+        'alamat',
+        'nomor_telepon_orang_tua',
         'penghasilan_orang_tua',
         'kategori_ekonomi',
         'pekerjaan_orang_tua',
@@ -135,6 +138,53 @@ class Mahasiswa extends Model
     public function pengabdianHibah(): HasMany
     {
         return $this->hasMany(PengabdianHibah::class)->latest('tahun');
+    }
+
+    /**
+     * Sertifikat kemampuan Bahasa Inggris (sumber fitur F8), terbaru dulu.
+     *
+     * @return HasMany<SertifikatBahasa, $this>
+     */
+    public function sertifikatBahasa(): HasMany
+    {
+        return $this->hasMany(SertifikatBahasa::class)->latest('tanggal_tes');
+    }
+
+    /**
+     * Sertifikat bahasa terbaik yang MASIH BERLAKU — level CEFR tertinggi;
+     * bila seri, yang tanggal tesnya paling baru. Mengembalikan null bila
+     * mahasiswa belum punya sertifikat berlaku.
+     */
+    public function sertifikatBahasaTerbaik(): ?SertifikatBahasa
+    {
+        return $this->sertifikatBahasa
+            ->filter(fn (SertifikatBahasa $s) => $s->masihBerlaku())
+            ->sortByDesc(fn (SertifikatBahasa $s) => [$s->nilaiFitur(), $s->tanggal_tes?->timestamp ?? 0])
+            ->first();
+    }
+
+    /**
+     * Skor Bahasa (fitur F8) — urutan CEFR + posisi dalam band, dari sertifikat
+     * berlaku terbaik.
+     *
+     * Mahasiswa tanpa sertifikat berlaku diberi nilai
+     * `bahasa.nilai_tanpa_sertifikat` (A1 = 1,0): kemampuannya tidak
+     * terverifikasi, bukan terbukti rendah. Asumsi konservatif ini WAJIB
+     * dilaporkan sebagai keterbatasan — lihat `bahasaDiimputasi()`.
+     */
+    public function skorBahasa(): float
+    {
+        return $this->sertifikatBahasaTerbaik()?->nilaiFitur()
+            ?? (float) config('bahasa.nilai_tanpa_sertifikat', 1.0);
+    }
+
+    /**
+     * Penanda bahwa Skor Bahasa mahasiswa ini berasal dari imputasi
+     * (tidak ada sertifikat berlaku), bukan dari sertifikat sungguhan.
+     */
+    public function bahasaDiimputasi(): bool
+    {
+        return $this->sertifikatBahasaTerbaik() === null;
     }
 
     /**

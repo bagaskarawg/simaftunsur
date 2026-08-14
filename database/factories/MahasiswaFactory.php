@@ -48,6 +48,11 @@ class MahasiswaFactory extends Factory
             'status_akhir' => null,
             'email' => fake()->unique()->safeEmail(),
             'nomor_telepon' => '08'.fake()->numerify('##########'),
+            // 3203 = kode wilayah Kabupaten Cianjur pada NIK.
+            'nik' => '3203'.fake()->unique()->numerify('############'),
+            'alamat' => 'Jl. '.fake()->randomElement(['Siliwangi', 'Pangeran Hidayatullah', 'Otista', 'Dr. Muwardi'])
+                .' No. '.fake()->numberBetween(1, 200).', Cianjur',
+            'nomor_telepon_orang_tua' => '08'.fake()->numerify('##########'),
         ];
     }
 
