@@ -40,8 +40,8 @@
                 <th class="num">Prestasi</th>
                 <th class="num">Kegiatan</th>
                 <th class="num">Pengabdian</th>
-                <th class="num">Bahasa</th>
-                <th>CEFR</th>
+                <th class="num">Bahasa*</th>
+                <th>Level CEFR</th>
             </tr>
         </thead>
         <tbody>
@@ -60,7 +60,7 @@
                     <td class="num">{{ $m->skorKegiatan() }}</td>
                     <td class="num">{{ $m->skorPengabdian() }}</td>
                     <td class="num">{{ number_format($m->skorBahasa(), 2) }}</td>
-                    <td>{{ $sertifikat?->level_cefr ?? '(diimputasi)' }}</td>
+                    <td>{{ $sertifikat?->level_cefr ?? '(belum terverifikasi)' }}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -68,8 +68,9 @@
 
     <div class="foot">
         Dicetak {{ $dicetak }}@if ($oleh) oleh {{ $oleh }}@endif.
-        Kolom Bahasa bernilai "(diimputasi)" berarti mahasiswa belum memiliki sertifikat bahasa yang berlaku,
-        sehingga Skor Bahasa diisi nilai terendah (A1) — bukan hasil pengukuran.
+        *Kolom Bahasa memuat skor bahasa TERVERIFIKASI. Nilai "(belum terverifikasi)" berarti mahasiswa belum
+        memiliki sertifikat bahasa yang berlaku, sehingga skornya diisi nilai terendah (A1) — ini menandakan
+        kemampuannya BELUM DIUKUR, bukan terbukti rendah.
     </div>
 </body>
 </html>

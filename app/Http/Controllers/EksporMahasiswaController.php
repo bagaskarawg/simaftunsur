@@ -26,7 +26,8 @@ class EksporMahasiswaController extends Controller
         'NPM', 'Nama', 'NIK', 'Prodi', 'Angkatan', 'Semester', 'Jenis Kelamin', 'Status',
         'Email', 'No. Telepon', 'No. Telepon Orang Tua', 'Alamat',
         'IPK Rata-rata', 'IPK Terakhir', 'Tren IPK', 'Konsistensi IPK',
-        'Skor Prestasi', 'Skor Kegiatan', 'Skor Pengabdian', 'Skor Bahasa', 'CEFR',
+        'Skor Prestasi', 'Skor Kegiatan', 'Skor Pengabdian',
+        'Skor Bahasa Terverifikasi', 'Level CEFR',
     ];
 
     public function csv(Request $request): StreamedResponse
@@ -148,9 +149,9 @@ class EksporMahasiswaController extends Controller
             'skor_kegiatan' => $m->skorKegiatan(),
             'skor_pengabdian' => $m->skorPengabdian(),
             'skor_bahasa' => number_format($m->skorBahasa(), 2, ',', ''),
-            // Tanpa sertifikat berlaku, Skor Bahasa berasal dari imputasi —
-            // ditandai agar pembaca tidak menyangkanya hasil tes sungguhan.
-            'cefr' => $sertifikat?->level_cefr ?? '(diimputasi)',
+            // Tanpa sertifikat berlaku, kemampuan bahasa BELUM TERVERIFIKASI —
+            // ditandai agar tidak terbaca sebagai hasil tes yang rendah.
+            'cefr' => $sertifikat?->level_cefr ?? '(belum terverifikasi)',
         ];
     }
 

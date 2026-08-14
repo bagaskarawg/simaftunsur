@@ -234,7 +234,8 @@ class extends Component
         <div>
             <h1 class="text-display text-slate-900">Sertifikat Bahasa</h1>
             <p class="mt-1 text-sm text-slate-500">
-                TOEFL, IELTS, TOEIC, dan sejenisnya — disamakan lewat level CEFR sebagai Skor Bahasa (fitur F8) klasterisasi.
+                TOEFL, IELTS, TOEIC, dan sejenisnya — disamakan lewat level CEFR sebagai Skor Bahasa Terverifikasi (fitur F8) klasterisasi.
+                Mahasiswa tanpa sertifikat berlaku bernilai terendah (A1) yang berarti <em>belum terverifikasi</em>, bukan kemampuannya rendah.
             </p>
         </div>
         @can('bahasa.kelola')
@@ -274,8 +275,8 @@ class extends Component
                             <th class="py-2 pr-3 font-medium">Mahasiswa</th>
                             <th class="py-2 pr-3 font-medium">Jenis Tes</th>
                             <th class="py-2 pr-3 font-medium text-right">Skor</th>
-                            <th class="py-2 pr-3 font-medium">CEFR</th>
-                            <th class="py-2 pr-3 font-medium text-right">Nilai F8</th>
+                            <th class="py-2 pr-3 font-medium">Level CEFR</th>
+                            <th class="py-2 pr-3 font-medium text-right" title="Skor Bahasa Terverifikasi (fitur F8)">Skor F8</th>
                             <th class="py-2 pr-3 font-medium">Berlaku s.d.</th>
                             @can('bahasa.kelola')<th class="py-2 pr-3 font-medium text-right">Aksi</th>@endcan
                         </tr>
@@ -381,7 +382,7 @@ class extends Component
                                 @endif
                             </div>
                             <div class="text-right">
-                                <p class="text-xs font-medium text-slate-500">Nilai F8</p>
+                                <p class="text-xs font-medium text-slate-500">Skor F8 terverifikasi</p>
                                 <p class="font-mono text-lg font-semibold text-slate-900">
                                     {{ $this->pratinjauKonversi ? number_format($this->pratinjauKonversi['nilai'], 2, ',', '') : '—' }}
                                 </p>

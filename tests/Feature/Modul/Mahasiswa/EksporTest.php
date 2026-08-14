@@ -46,7 +46,7 @@ it('mengekspor data mahasiswa ke CSV lengkap dengan kolom baru', function () {
     expect($isi)->toContain('NPM')
         ->and($isi)->toContain('NIK')
         ->and($isi)->toContain('No. Telepon Orang Tua')
-        ->and($isi)->toContain('Skor Bahasa')
+        ->and($isi)->toContain('Skor Bahasa Terverifikasi')
         ->and($isi)->toContain('20200000001')
         ->and($isi)->toContain('3203010101010001')
         ->and($isi)->toContain('Jl. Siliwangi No. 10');
@@ -91,7 +91,7 @@ it('menghormati filter rentang IPK saat mengekspor', function () {
         ->and($isi)->not->toContain('IPK Rendah');
 });
 
-it('menandai mahasiswa tanpa sertifikat bahasa sebagai diimputasi', function () {
+it('menandai mahasiswa tanpa sertifikat sebagai belum terverifikasi', function () {
     $this->actingAs(Pengguna::factory()->create(['peran' => 'staf_wd3']));
 
     Mahasiswa::factory()->untukProdi($this->prodi)->create(['nama' => 'Tanpa Sertifikat']);
@@ -99,7 +99,8 @@ it('menandai mahasiswa tanpa sertifikat bahasa sebagai diimputasi', function () 
     $respons = $this->get(route('mahasiswa.ekspor.csv'));
     $isi = isiCsv($respons->baseResponse);
 
-    expect($isi)->toContain('(diimputasi)');
+    // Penanda harus menyatakan status verifikasi, bukan tingkat kemampuan.
+    expect($isi)->toContain('(belum terverifikasi)');
 });
 
 it('menolak ekspor bagi peran tanpa izin melihat data mahasiswa', function () {
