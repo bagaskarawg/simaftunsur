@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BackupController;
+use App\Http\Controllers\EksporMahasiswaController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PenyaringanController;
 use App\Http\Controllers\TemplateIpkController;
@@ -35,6 +36,10 @@ Route::middleware(['auth'])->group(function () {
 
         Volt::route('/impor', 'mahasiswa.impor-data')->name('impor');
         Route::get('/template', [TemplateMahasiswaController::class, 'unduh'])->name('template');
+
+        // Ekspor daftar mahasiswa mengikuti filter aktif di halaman daftar.
+        Route::get('/ekspor/csv', [EksporMahasiswaController::class, 'csv'])->name('ekspor.csv');
+        Route::get('/ekspor/pdf', [EksporMahasiswaController::class, 'pdf'])->name('ekspor.pdf');
 
         Volt::route('/{mahasiswa}', 'mahasiswa.detail')->name('detail');
         Volt::route('/{mahasiswa}/ubah', 'mahasiswa.ubah')->name('ubah');
@@ -100,6 +105,11 @@ Route::middleware(['auth'])->group(function () {
     // Modul Pengabdian & Hibah (SKKM fitur F7) — CRUD pendukung.
     Route::prefix('pengabdian')->name('pengabdian.')->group(function () {
         Volt::route('/', 'pengabdian.index')->name('index');
+    });
+
+    // Modul Sertifikat Bahasa (fitur F8) — sumber Skor Bahasa klasterisasi.
+    Route::prefix('bahasa')->name('bahasa.')->group(function () {
+        Volt::route('/', 'bahasa.index')->name('index');
     });
 
     // Modul Laporan — rekap kemahasiswaan (read-only) + ekspor CSV.
