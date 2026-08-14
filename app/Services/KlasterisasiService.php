@@ -151,7 +151,7 @@ class KlasterisasiService
         return Mahasiswa::query()
             ->where('status', 'aktif')
             ->has('nilaiIpkSemester', '>=', self::MIN_CATATAN_IPK)
-            ->with(['programStudi', 'nilaiIpkSemester', 'prestasi', 'kegiatanKemahasiswaan', 'pengabdianHibah'])
+            ->with(['programStudi', 'nilaiIpkSemester', 'prestasi', 'kegiatanKemahasiswaan', 'pengabdianHibah', 'sertifikatBahasa'])
             ->get();
     }
 
@@ -189,7 +189,12 @@ class KlasterisasiService
             'skor_prestasi' => $mahasiswa->skorPrestasi(),
             'skor_kegiatan' => $mahasiswa->skorKegiatan(),
             'skor_pengabdian' => $mahasiswa->skorPengabdian(),
-            // Konteks (bukan bagian 7 fitur inti, disertakan untuk analisis)
+            // Blok bahasa (F8) — level CEFR sertifikat berlaku terbaik.
+            'skor_bahasa' => $mahasiswa->skorBahasa(),
+            // Penanda imputasi: true bila mahasiswa belum punya sertifikat
+            // berlaku sehingga Skor Bahasa diisi nilai terendah (A1).
+            'bahasa_diimputasi' => $mahasiswa->bahasaDiimputasi(),
+            // Konteks (bukan bagian 8 fitur inti, disertakan untuk analisis)
             'semester_aktif' => $mahasiswa->semester_aktif,
             'program_studi' => $mahasiswa->programStudi?->kode,
         ];
@@ -236,6 +241,11 @@ class KlasterisasiService
                 'metode_pemilihan_k' => $hasil['metode_pemilihan_k'],
                 'fitur_dipakai' => $hasil['fitur_dipakai'],
                 'skema_penskalaan' => $hasil['skema_penskalaan'],
+                // Jejak pembobotan blok — dibekukan per eksekusi agar hasil
+                // lama tetap dapat ditafsirkan bila bobot kelak direvisi.
+                'pembobotan' => (bool) ($hasil['pembobotan'] ?? false),
+                'bobot_fitur' => $hasil['bobot_fitur'] ?? null,
+                'bobot_blok' => $hasil['bobot_blok'] ?? null,
                 'random_state' => $hasil['random_state'] ?? null,
                 'versi_algoritma' => $hasil['versi_algoritma'] ?? null,
                 'kriteria_data' => $hasil['kriteria_data']
@@ -268,6 +278,7 @@ class KlasterisasiService
                     // Skor komposit multi-fitur = dasar penentuan label (transparansi).
                     'skor_akademik' => $profil['skor_akademik'] ?? null,
                     'skor_non_akademik' => $profil['skor_non_akademik'] ?? null,
+                    'skor_bahasa' => $profil['skor_bahasa'] ?? null,
                     'skor_komposit' => $profil['skor_komposit'] ?? null,
                     'ringkasan_profil' => $profil['ringkasan_profil'] ?? null,
                     // Interpretasi = rekomendasi pembinaan dari master Kategori Klaster

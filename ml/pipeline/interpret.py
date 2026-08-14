@@ -100,7 +100,7 @@ def interpret_clusters(
                 "jumlah": int(len(anggota)),
                 "centroid": centroid,
                 "centroid_terskala": centroid_terskala,
-                **skor,  # skor_akademik, skor_non_akademik, skor_komposit
+                **skor,  # skor_akademik, skor_non_akademik, skor_bahasa, skor_komposit
             }
         )
 
@@ -114,7 +114,10 @@ def interpret_clusters(
             peringkat[p["cluster"]], jumlah_klaster, konfig_label
         )
         p["ringkasan_profil"] = deskripsi_profil(
-            p["skor_akademik"], p["skor_non_akademik"], konfig_label
+            p["skor_akademik"],
+            p["skor_non_akademik"],
+            konfig_label,
+            p.get("skor_bahasa"),
         )
 
     # Proyeksi PCA 2D. Bila fitur < 2 dimensi, PCA tak relevan → koordinat 0.

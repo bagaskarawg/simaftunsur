@@ -31,7 +31,7 @@ from __future__ import annotations
 KONFIG_LABEL_DEFAULT: dict = {
     "dimensi": {
         "akademik": {
-            "bobot": 0.5,
+            "bobot": 0.45,
             "fitur": {
                 "ipk_rata_rata": {"bobot": 0.40, "arah": 1},
                 "ipk_terakhir": {"bobot": 0.30, "arah": 1},
@@ -40,11 +40,17 @@ KONFIG_LABEL_DEFAULT: dict = {
             },
         },
         "non_akademik": {
-            "bobot": 0.5,
+            "bobot": 0.35,
             "fitur": {
                 "skor_prestasi": {"bobot": 0.50, "arah": 1},
                 "skor_kegiatan": {"bobot": 0.30, "arah": 1},
                 "skor_pengabdian": {"bobot": 0.20, "arah": 1},
+            },
+        },
+        "bahasa": {
+            "bobot": 0.20,
+            "fitur": {
+                "skor_bahasa": {"bobot": 1.00, "arah": 1},
             },
         },
     },
@@ -89,23 +95,40 @@ def hitung_skor(centroid_terskala: dict | None, konfig: dict | None = None) -> d
     """
     Skor komposit satu klaster dari centroid terskalanya.
 
-    Mengembalikan {skor_akademik, skor_non_akademik, skor_komposit}.
+    Mengembalikan {skor_akademik, skor_non_akademik, skor_bahasa, skor_komposit}.
+
+    Bobot dimensi mengikuti bobot blok fitur (akademik 45%, non-akademik 35%,
+    bahasa 20%) agar tafsir label sejalan dengan ruang jarak yang dipakai
+    K-Means. Dimensi yang fiturnya tidak tersedia otomatis diabaikan (bobotnya
+    tidak ikut dihitung), sehingga konfigurasi lama tanpa blok bahasa tetap
+    bekerja.
     """
     konfig = konfig or KONFIG_LABEL_DEFAULT
     centroid_terskala = centroid_terskala or {}
     dim = konfig["dimensi"]
 
-    s_aka = _skor_dimensi(centroid_terskala, dim["akademik"]["fitur"])
-    s_non = _skor_dimensi(centroid_terskala, dim["non_akademik"]["fitur"])
+    def skor_blok(nama: str, bobot_bawaan: float) -> tuple[float, float]:
+        cfg = dim.get(nama)
+        if not cfg:
+            return 0.0, 0.0
+        fitur = cfg.get("fitur", {})
+        # Blok tanpa satu pun fitur di centroid tidak boleh menarik komposit
+        # ke arah 0 — bobotnya dinolkan agar tidak ikut dibagi.
+        if not any(f in centroid_terskala for f in fitur):
+            return 0.0, 0.0
+        return _skor_dimensi(centroid_terskala, fitur), float(cfg.get("bobot", bobot_bawaan))
 
-    w_aka = float(dim["akademik"].get("bobot", 0.5))
-    w_non = float(dim["non_akademik"].get("bobot", 0.5))
-    total_w = (w_aka + w_non) or 1.0
-    komposit = (w_aka * s_aka + w_non * s_non) / total_w
+    s_aka, w_aka = skor_blok("akademik", 0.45)
+    s_non, w_non = skor_blok("non_akademik", 0.35)
+    s_bhs, w_bhs = skor_blok("bahasa", 0.20)
+
+    total_w = (w_aka + w_non + w_bhs) or 1.0
+    komposit = (w_aka * s_aka + w_non * s_non + w_bhs * s_bhs) / total_w
 
     return {
         "skor_akademik": round(s_aka, 4),
         "skor_non_akademik": round(s_non, 4),
+        "skor_bahasa": round(s_bhs, 4),
         "skor_komposit": round(komposit, 4),
     }
 
@@ -119,9 +142,18 @@ def _mutu(nilai: float, konfig: dict) -> str:
 
 
 def deskripsi_profil(
-    skor_akademik: float, skor_non_akademik: float, konfig: dict | None = None
+    skor_akademik: float,
+    skor_non_akademik: float,
+    konfig: dict | None = None,
+    skor_bahasa: float | None = None,
 ) -> str:
-    """Deskripsi kualitatif ringkas berdasarkan dua sub-dimensi (transparansi)."""
+    """
+    Deskripsi kualitatif ringkas berdasarkan sub-dimensi (transparansi).
+
+    Dua sub-dimensi utama (akademik & non-akademik) menentukan kalimat pokok;
+    bila skor bahasa tersedia, mutunya ditambahkan sebagai keterangan agar
+    pembaca tahu posisi blok bahasa tanpa membengkakkan kombinasi kalimat.
+    """
     konfig = konfig or KONFIG_LABEL_DEFAULT
     a = _mutu(skor_akademik, konfig)
     n = _mutu(skor_non_akademik, konfig)
@@ -136,7 +168,12 @@ def deskripsi_profil(
         ("rendah", "sedang"): "Akademik rendah; aktivitas non-akademik memadai.",
         ("rendah", "rendah"): "Perlu perhatian menyeluruh (akademik & non-akademik rendah).",
     }
-    return peta[(a, n)]
+    kalimat = peta[(a, n)]
+
+    if skor_bahasa is not None:
+        kalimat += f" Kemampuan bahasa {_mutu(skor_bahasa, konfig)}."
+
+    return kalimat
 
 
 def nama_label(peringkat: int, total: int, konfig: dict | None = None) -> str:

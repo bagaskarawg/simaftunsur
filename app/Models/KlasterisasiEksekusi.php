@@ -18,6 +18,9 @@ class KlasterisasiEksekusi extends Model
         'metode_pemilihan_k',
         'fitur_dipakai',
         'skema_penskalaan',
+        'pembobotan',
+        'bobot_fitur',
+        'bobot_blok',
         'random_state',
         'versi_algoritma',
         'kriteria_data',
@@ -38,6 +41,9 @@ class KlasterisasiEksekusi extends Model
     {
         return [
             'fitur_dipakai' => 'array',
+            'pembobotan' => 'boolean',
+            'bobot_fitur' => 'array',
+            'bobot_blok' => 'array',
             'evaluasi_k' => 'array',
             'profil_klaster' => 'array',
             'stabilitas' => 'array',

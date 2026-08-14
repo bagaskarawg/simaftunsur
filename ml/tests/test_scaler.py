@@ -9,7 +9,7 @@ from pipeline.preprocess import preprocess
 def test_u02_scaler_mean_std_ddof0(golden, golden_data):
     fitur = golden["fitur_akademik"]
     df = preprocess(golden_data)
-    _, nama, scaler = feature_engineering(df, fitur=fitur)
+    _, nama, scaler, _ = feature_engineering(df, fitur=fitur, pembobotan=False)
 
     assert nama == fitur
     for i, kol in enumerate(fitur):
@@ -24,7 +24,7 @@ def test_u02_scaler_mean_std_ddof0(golden, golden_data):
 
 def test_u02_matriks_standardisasi(golden, golden_data):
     df = preprocess(golden_data)
-    X, _, _ = feature_engineering(df, fitur=golden["fitur_akademik"])
+    X, _, _, _ = feature_engineering(df, fitur=golden["fitur_akademik"], pembobotan=False)
 
     kode = [m["kode"] for m in golden["mahasiswa"]]
     for i, k in enumerate(kode):

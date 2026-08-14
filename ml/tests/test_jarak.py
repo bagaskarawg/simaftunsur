@@ -9,7 +9,7 @@ from pipeline.train import train_kmeans
 
 def test_u03_euclidean_konsisten_dengan_transform(golden, golden_data):
     df = preprocess(golden_data)
-    X, _, _ = feature_engineering(df, fitur=golden["fitur_akademik"])
+    X, _, _, _ = feature_engineering(df, fitur=golden["fitur_akademik"], pembobotan=False)
     model = train_kmeans(X, 3)
 
     jarak = model.transform(X)  # jarak Euclidean ke tiap centroid
@@ -21,7 +21,7 @@ def test_u03_euclidean_konsisten_dengan_transform(golden, golden_data):
 
 def test_u03_setiap_titik_terdekat_ke_centroid_sendiri(golden, golden_data):
     df = preprocess(golden_data)
-    X, _, _ = feature_engineering(df, fitur=golden["fitur_akademik"])
+    X, _, _, _ = feature_engineering(df, fitur=golden["fitur_akademik"], pembobotan=False)
     model = train_kmeans(X, 3)
 
     jarak = model.transform(X)

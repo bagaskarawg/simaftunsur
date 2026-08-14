@@ -77,7 +77,7 @@ def pilih_k_optimal(
     X : np.ndarray
         Matriks fitur terskala.
     k_min, k_max : int
-        Rentang k yang diuji. k_max otomatis dijepit agar tidak melebihi
+        Rentang k yang diuji. Keduanya otomatis dijepit agar tidak melebihi
         (jumlah_data - 1), karena Silhouette butuh minimal 2 sampel/klaster.
 
     Mengembalikan
@@ -99,12 +99,15 @@ def pilih_k_optimal(
             "Minimal 3 baris untuk membentuk 2 klaster yang dapat dievaluasi."
         )
 
-    batas_atas = min(k_max, jumlah - 1)
-    if batas_atas < k_min:
-        batas_atas = k_min
+    # Silhouette butuh 2 <= jumlah label <= jumlah_data - 1, sehingga k tidak
+    # boleh melampaui (jumlah_data - 1). Bila k_min yang diminta pemanggil
+    # melebihi batas itu, k_min DITURUNKAN ke batas tersebut — bukan batas atas
+    # yang dinaikkan — supaya evaluasi tetap terdefinisi.
+    batas_atas = max(2, min(k_max, jumlah - 1))
+    batas_bawah = max(2, min(k_min, batas_atas))
 
     tabel: list[dict] = []
-    for k in range(k_min, batas_atas + 1):
+    for k in range(batas_bawah, batas_atas + 1):
         model = train_kmeans(X, k, random_state=random_state)
         label = model.labels_
 

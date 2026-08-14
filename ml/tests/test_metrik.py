@@ -11,7 +11,7 @@ from pipeline.train import train_kmeans
 
 def _matriks(golden, golden_data):
     df = preprocess(golden_data)
-    X, _, _ = feature_engineering(df, fitur=golden["fitur_akademik"])
+    X, _, _, _ = feature_engineering(df, fitur=golden["fitur_akademik"], pembobotan=False)
     return X
 
 

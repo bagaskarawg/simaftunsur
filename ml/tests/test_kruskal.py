@@ -9,7 +9,7 @@ from pipeline.validasi import uji_beda_kruskal
 def test_kruskal_ipk_signifikan(golden, golden_data):
     fitur = golden["fitur_akademik"]
     df = preprocess(golden_data)
-    X, _, _ = feature_engineering(df, fitur=fitur)
+    X, _, _, _ = feature_engineering(df, fitur=fitur, pembobotan=False)
     labels = train_kmeans(X, 3).labels_
 
     hasil = uji_beda_kruskal(df, fitur, labels, alpha=0.05)

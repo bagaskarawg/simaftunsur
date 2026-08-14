@@ -23,6 +23,9 @@ IPK_MAKS = 4.0
 # Kolom numerik yang mungkin muncul dan perlu dijaga rentangnya.
 KOLOM_IPK = ["ipk_rata_rata", "ipk_terakhir"]
 
+# Nilai Skor Bahasa (F8) untuk mahasiswa tanpa sertifikat berlaku: setara A1.
+SKOR_BAHASA_MINIMUM = 1.0
+
 
 def preprocess(data: list[dict]) -> pd.DataFrame:
     """
@@ -72,11 +75,19 @@ def preprocess(data: list[dict]) -> pd.DataFrame:
         "skor_prestasi": 0.0,
         "skor_kegiatan": 0.0,
         "skor_pengabdian": 0.0,
+        # Skor bahasa (F8): tanpa sertifikat berlaku → A1 = 1.0, konsisten
+        # dengan config/bahasa.php di sisi Laravel.
+        "skor_bahasa": SKOR_BAHASA_MINIMUM,
         "semester_aktif": 1,
     }
     for kolom, default in nilai_default.items():
         if kolom in df.columns:
             df[kolom] = pd.to_numeric(df[kolom], errors="coerce").fillna(default)
+
+    # Penanda imputasi bahasa dipertahankan sebagai boolean agar proporsi data
+    # terimputasi dapat dilaporkan apa adanya (bukan disembunyikan).
+    if "bahasa_diimputasi" in df.columns:
+        df["bahasa_diimputasi"] = df["bahasa_diimputasi"].fillna(True).astype(bool)
 
     # Pembatasan outlier IPK ke rentang sah skala 4,00.
     for kolom in KOLOM_IPK:

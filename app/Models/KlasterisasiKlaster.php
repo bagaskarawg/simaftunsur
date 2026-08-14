@@ -25,6 +25,7 @@ class KlasterisasiKlaster extends Model
         'interpretasi',
         'skor_akademik',
         'skor_non_akademik',
+        'skor_bahasa',
         'skor_komposit',
         'ringkasan_profil',
     ];
@@ -38,6 +39,7 @@ class KlasterisasiKlaster extends Model
             'centroid_terskala' => 'array',
             'skor_akademik'     => 'float',
             'skor_non_akademik' => 'float',
+            'skor_bahasa'       => 'float',
             'skor_komposit'     => 'float',
         ];
     }

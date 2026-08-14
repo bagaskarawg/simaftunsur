@@ -24,6 +24,14 @@ class MahasiswaFitur(BaseModel):
     skor_prestasi: float = Field(0.0, ge=0.0, description="Total poin prestasi/kejuaraan (F5)")
     skor_kegiatan: float = Field(0.0, ge=0.0, description="Total poin kegiatan & organisasi (F6)")
     skor_pengabdian: float = Field(0.0, ge=0.0, description="Total poin pengabdian & hibah (F7)")
+    # Blok bahasa (fitur F8) — urutan CEFR (A1=1 … C2=6) + posisi dalam band.
+    skor_bahasa: float = Field(
+        1.0, ge=1.0, le=7.0, description="Skor bahasa berbasis CEFR (F8)"
+    )
+    bahasa_diimputasi: bool = Field(
+        False,
+        description="True bila skor_bahasa berasal dari imputasi (tanpa sertifikat berlaku)",
+    )
     semester_aktif: int = Field(1, ge=1, le=14)
     program_studi: str | None = Field(None, description="Kode prodi, mis. TIF")
 
@@ -34,8 +42,14 @@ class PermintaanKlasterisasi(BaseModel):
     data: list[MahasiswaFitur] = Field(..., min_length=1)
     fitur: list[str] | None = Field(
         None,
-        description="Atribut yang dipakai; None = default 7 fitur SKKM (IPK rata, "
-        "terakhir, tren, konsistensi, skor_prestasi, skor_kegiatan, skor_pengabdian).",
+        description="Atribut yang dipakai; None = default 8 fitur (IPK rata, "
+        "terakhir, tren, konsistensi, skor_prestasi, skor_kegiatan, "
+        "skor_pengabdian, skor_bahasa).",
+    )
+    pembobotan: bool = Field(
+        True,
+        description="Terapkan bobot blok fitur 45/35/20 (akademik/non-akademik/"
+        "bahasa). False = seluruh fitur berbobot sama.",
     )
     k: int | None = Field(
         None, ge=2, description="Jumlah klaster; None = ditentukan otomatis."
@@ -79,6 +93,7 @@ class ProfilKlaster(BaseModel):
     # Skor komposit multi-fitur (dasar penentuan label) + deskripsi kualitatif.
     skor_akademik: float | None = None
     skor_non_akademik: float | None = None
+    skor_bahasa: float | None = None
     skor_komposit: float | None = None
     ringkasan_profil: str | None = None
 

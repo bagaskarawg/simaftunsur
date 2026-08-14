@@ -12,7 +12,11 @@ from __future__ import annotations
 import sklearn
 
 from .evaluate import evaluate
-from .feature_engineering import FITUR_NUMERIK_DEFAULT, feature_engineering
+from .feature_engineering import (
+    BLOK_FITUR,
+    FITUR_NUMERIK_DEFAULT,
+    feature_engineering,
+)
 from .interpret import interpret_clusters
 from .preprocess import preprocess
 from .train import RANDOM_STATE, pilih_k_optimal, train_kmeans
@@ -37,6 +41,7 @@ def jalankan_klasterisasi(
     skema_penskalaan: str = "standard",
     konfigurasi_label: dict | None = None,
     n_bootstrap: int = N_BOOTSTRAP_DEFAULT,
+    pembobotan: bool = True,
 ) -> dict:
     """
     Jalankan klasterisasi K-Means ujung-ke-ujung.
@@ -56,6 +61,9 @@ def jalankan_klasterisasi(
         "standard" atau "minmax".
     n_bootstrap : int
         Iterasi bootstrap untuk uji stabilitas Jaccard; 0 = lewati.
+    pembobotan : bool
+        True → terapkan bobot blok 45/35/20 (akademik/non-akademik/bahasa).
+        False → seluruh fitur berbobot sama (pembanding untuk laporan).
 
     Mengembalikan
     -------------
@@ -67,8 +75,10 @@ def jalankan_klasterisasi(
     # 1) Pra-pemrosesan.
     df = preprocess(data)
 
-    # 2) Rekayasa fitur (seleksi + encoding + penskalaan).
-    X, nama_fitur, _scaler = feature_engineering(df, fitur, skema_penskalaan)
+    # 2) Rekayasa fitur (seleksi + encoding + penskalaan + pembobotan blok).
+    X, nama_fitur, _scaler, bobot = feature_engineering(
+        df, fitur, skema_penskalaan, pembobotan
+    )
 
     # 3) Penentuan k.
     if k is None:
@@ -107,6 +117,9 @@ def jalankan_klasterisasi(
         "k_terpilih": int(k_terpilih),
         "metode_pemilihan_k": metode_k,
         "fitur_dipakai": nama_fitur,
+        "pembobotan": bool(pembobotan),
+        "bobot_fitur": bobot,
+        "bobot_blok": {nama: blok["bobot"] for nama, blok in BLOK_FITUR.items()},
         "skema_penskalaan": skema_penskalaan,
         "random_state": int(RANDOM_STATE),
         "versi_algoritma": f"scikit-learn {sklearn.__version__}",
@@ -117,17 +130,48 @@ def jalankan_klasterisasi(
         "hasil": titik,
         "stabilitas": stabilitas,
         "uji_beda": uji_beda,
-        "peringatan": _susun_peringatan(len(df)),
+        "peringatan": _susun_peringatan(df, pembobotan),
     }
 
 
-def _susun_peringatan(jumlah: int) -> list[str]:
+def _susun_peringatan(df, pembobotan: bool) -> list[str]:
     """Kumpulkan peringatan kejujuran data untuk ditampilkan ke pengguna."""
     peringatan: list[str] = []
+    jumlah = int(len(df))
+
     if jumlah < AMBANG_VOLUME_MINIMUM:
         peringatan.append(
             f"Volume data ({jumlah}) di bawah ambang minimum "
             f"({AMBANG_VOLUME_MINIMUM} mahasiswa). Hasil bersifat indikatif/"
             "simulasi — JANGAN diklaim sebagai bukti kualitas klaster."
         )
+
+    # Proporsi Skor Bahasa hasil imputasi wajib dilaporkan: bila mayoritas
+    # mahasiswa belum punya sertifikat, fitur F8 nyaris tidak membawa
+    # informasi pembeda dan klaster tidak boleh ditafsirkan seolah-olah
+    # kemampuan bahasanya terukur.
+    if "bahasa_diimputasi" in df.columns and jumlah > 0:
+        terimputasi = int(df["bahasa_diimputasi"].sum())
+        if terimputasi:
+            persen = terimputasi / jumlah * 100
+            pesan = (
+                f"{terimputasi} dari {jumlah} mahasiswa ({persen:.1f}%) tidak memiliki "
+                "sertifikat bahasa yang berlaku; Skor Bahasa (F8) mereka diimputasi "
+                "pada level terendah (A1) — bukan hasil pengukuran."
+            )
+            if persen >= 50:
+                pesan += (
+                    " Karena melebihi separuh data, fitur F8 hampir tidak membawa "
+                    "informasi pembeda pada klasterisasi ini."
+                )
+            peringatan.append(pesan)
+
+    if pembobotan:
+        peringatan.append(
+            "Fitur diberi bobot per blok (akademik 45%, non-akademik 35%, bahasa 20%) "
+            "mengikuti proporsi Pedoman Mawapres BPTI. Bobot memengaruhi jarak "
+            "antar-mahasiswa, sehingga hasil tidak dapat dibandingkan langsung dengan "
+            "eksekusi tanpa pembobotan."
+        )
+
     return peringatan

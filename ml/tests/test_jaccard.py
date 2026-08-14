@@ -8,7 +8,7 @@ from pipeline.validasi import stabilitas_bootstrap
 
 def _labels_X(golden, golden_data):
     df = preprocess(golden_data)
-    X, _, _ = feature_engineering(df, fitur=golden["fitur_akademik"])
+    X, _, _, _ = feature_engineering(df, fitur=golden["fitur_akademik"], pembobotan=False)
     return train_kmeans(X, 3).labels_, X
 
 
