@@ -1,0 +1,97 @@
+' =====================================================================
+' SIMAFTUNSUR — Rangkuman Model Sistem (satu gambar)
+' Menjawab catatan sidang Bu Nazilah no. 1: "Gambarkan rangkuman dari satu
+' model, buatkan deskripsi, masukkan ke laporan dengan deskripsi."
+'
+' Gambar ini BUKAN diagram UML baku, melainkan diagram ikhtisar (overview)
+' yang memetakan alur: sumber data -> pembentukan 8 fitur -> pembobotan ->
+' K-Means -> keluaran -> pemanfaatan. Notasi sengaja dibuat sederhana agar
+' seluruh model terbaca dalam satu halaman.
+' Render: tools/render-gambar.ps1
+' =====================================================================
+
+@startuml Model-Ringkas-SIMAFTUNSUR
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam ArrowColor #333333
+skinparam shadowing false
+skinparam nodesep 12
+skinparam ranksep 22
+
+rectangle "**1. SUMBER DATA**" as SD {
+  rectangle "Riwayat IPK\nper semester" as d1
+  rectangle "Prestasi &\nkejuaraan" as d2
+  rectangle "Kegiatan &\norganisasi" as d3
+  rectangle "Pengabdian\n& hibah" as d4
+  rectangle "Sertifikat\nbahasa" as d5
+  d1 -[hidden]right- d2
+  d2 -[hidden]right- d3
+  d3 -[hidden]right- d4
+  d4 -[hidden]right- d5
+}
+
+rectangle "**2. PEMBENTUKAN FITUR (8 fitur)**" as PF {
+  rectangle "Blok Akademik — bobot 45%\nF1 IPK rata-rata · F2 IPK terakhir\nF3 Tren · F4 Konsistensi" as f1
+  rectangle "Blok Non-Akademik — bobot 35%\nF5 Skor prestasi · F6 Skor kegiatan\nF7 Skor pengabdian (rubrik SKKM)" as f2
+  rectangle "Blok Bahasa — bobot 20%\nF8 Skor bahasa\n(konversi CEFR)" as f3
+  f1 -[hidden]right- f2
+  f2 -[hidden]right- f3
+}
+
+rectangle "**3. PRAPROSES & PEMBOBOTAN**" as PP {
+  rectangle "Praproses\n(missing value, outlier,\nimputasi bahasa = A1)" as p1
+  rectangle "Penskalaan\nz = (x - mu) / sigma" as p2
+  rectangle "Pembobotan blok\nx' = z * akar(w)" as p3
+  p1 -[hidden]right- p2
+  p2 -[hidden]right- p3
+}
+
+rectangle "**4. KLASTERISASI K-MEANS**" as KM {
+  rectangle "Penentuan k\n(Elbow / siku WCSS)" as k1
+  rectangle "Pelatihan model\n(k-means++, seed 42)" as k2
+  rectangle "Evaluasi internal\nSilhouette · DBI · WCSS" as k3
+  rectangle "Validasi lanjutan\nbootstrap-Jaccard\nKruskal-Wallis" as k4
+  k1 -[hidden]right- k2
+  k2 -[hidden]right- k3
+  k3 -[hidden]right- k4
+}
+
+rectangle "**5. KELUARAN**" as KL {
+  rectangle "Klaster + centroid\n& label deskriptif" as o1
+  rectangle "Proyeksi PCA 2D\n(visualisasi)" as o2
+  rectangle "Jejak audit\n(fitur & jarak\nper mahasiswa)" as o3
+  o1 -[hidden]right- o2
+  o2 -[hidden]right- o3
+}
+
+rectangle "**6. PEMANFAATAN**" as PM {
+  rectangle "Dashboard profil\nmahasiswa (WD III)" as u1
+  rectangle "Penyaringan kandidat\nprogram (syarat wajib)" as u2
+  rectangle "Laporan\nkemahasiswaan" as u3
+  u1 -[hidden]right- u2
+  u2 -[hidden]right- u3
+}
+
+SD --> PF
+PF --> PP
+PP --> KM
+KM --> KL
+KL --> PM
+
+note right of PP
+  Pengali adalah AKAR bobot: jarak Euclidean kuadrat
+  menjumlahkan (a x selisih)^2, sehingga a = akar(w)
+  membuat sumbangan tiap fitur tepat sebesar w.
+end note
+
+note right of KM
+  K-Means bersifat unsupervised — label status akhir
+  mahasiswa tidak tersedia, sehingga evaluasi memakai
+  metrik INTERNAL, bukan akurasi/presisi/recall.
+end note
+
+@enduml

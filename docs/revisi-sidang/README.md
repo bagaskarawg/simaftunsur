@@ -1,0 +1,56 @@
+# Revisi Naskah Pasca-Sidang — 14 Agustus 2026
+
+Kumpulan naskah revisi yang menindaklanjuti catatan tiga penguji pada sidang
+Tugas Akhir. **Naskah asli (.docx) tidak disentuh sama sekali** — berkas di sini
+adalah bahan yang disalin sendiri oleh penulis ke naskahnya.
+
+## Daftar Berkas
+
+| Berkas | Isi | Menjawab catatan |
+|---|---|---|
+| `01-bab2-teori-uml.md` | Landasan teori UML 2.5.1, use case, activity, sequence, class, dan ERD; penegasan rujukan OMG vs Pressman | Bu Nazilah no. 5 |
+| `02-bab3-dasar-penilaian-dan-fitur.md` | Rubrik SKKM dipindah ke BAB III, dasar penetapan poin, konversi CEFR, dan pembobotan 45/35/20 | Bu Nazilah no. 3 & 4; Pak Hasbu no. 1 & 4; Pak Tarmin no. 2 & 3 |
+| `03-bab3-rangkuman-model-dan-flowchart.md` | Gambar rangkuman model beserta deskripsinya, dan penjelasan flowchart K-Means | Bu Nazilah no. 1 & 2 |
+| `04-bab4-pengujian.md` | Subbab pengujian kotak hitam dan kotak putih beserta tabel jalur uji | Bu Nazilah no. 8 & 9 |
+| `05-abstrak-id-en.md` | Abstrak Bahasa Indonesia dan Bahasa Inggris | Bu Nazilah no. 10 |
+| `06-daftar-tabel-gambar-dan-tata-tulis.md` | Daftar gambar dan tabel, aturan caption, perbaikan tata letak cetak | Bu Nazilah no. 11; Pak Hasbu no. 2 & 3; Pak Tarmin no. 4 |
+| `07-hki-deskripsi-ciptaan.md` | Draf deskripsi ciptaan untuk pendaftaran hak cipta | Pak Tarmin no. 1 |
+| `Revisi-Sidang-SIMAFTUNSUR.docx` | Gabungan seluruh berkas di atas dalam satu dokumen Word | — |
+
+Dokumen pengujian kotak putih yang lebih rinci (perhitungan kompleksitas
+siklomatik dan pemetaan jalur) berada di `docs/pengujian/white-box-kmeans.md`.
+
+## Perubahan Diagram yang Menyertai
+
+| Diagram | Perubahan |
+|---|---|
+| Use case | Dashboard ditampilkan eksplisit; ditambah ekspor data mahasiswa dan sertifikat bahasa |
+| Class | Atribut disesuaikan dengan kolom yang benar-benar ada; ditambah kelas SertifikatBahasa |
+| ERD | Entitas `sertifikat_bahasa`, kolom NIK/alamat/telepon orang tua, dan kolom jejak pembobotan |
+| FC-01 | Ditambah langkah pembobotan; keterangan pemilihan k dikoreksi menjadi Elbow |
+| Model ringkas | Gambar baru: `docs/gambar/Model-Ringkas-SIMAFTUNSUR.png` |
+
+Seluruh gambar dirender ulang pada 150 dpi. Untuk merender ulang:
+
+```
+powershell -ExecutionPolicy Bypass -File tools\render-gambar.ps1
+powershell -ExecutionPolicy Bypass -File tools\render-flowchart.ps1
+```
+
+## Yang MASIH Harus Dikerjakan Sendiri
+
+1. **Menjalankan ulang klasterisasi** dengan delapan fitur berbobot, lalu
+   memperbarui seluruh angka pada BAB IV, abstrak, dan simpulan. Angka dari
+   eksekusi sebelum revisi **tidak berlaku lagi** karena pembobotan mengubah
+   ruang jarak.
+2. **Mengisi placeholder** bertanda kurung siku pada abstrak.
+3. **Mengomunikasikan perubahan metode** (pembobotan blok dan fitur bahasa)
+   kepada Pembimbing 1.
+4. **Menanyakan tabel konversi CEFR resmi** untuk TOEP (ke PLTI) dan ACEPT (ke
+   UGM). Selama belum diperoleh, level CEFR untuk kedua tes itu diisi manual
+   oleh operator dan hal ini sudah dinyatakan sebagai keterbatasan.
+5. **Menanyakan maksud catatan "Dosen Profesi"** dari Pak Hasbu — dari
+   penelusuran, catatan itu merupakan tawaran mengajar, bukan item revisi
+   naskah.
+6. **Memastikan kebijakan HKI kampus** sebelum mengisi bagian pemegang hak pada
+   draf deskripsi ciptaan.
