@@ -4,9 +4,12 @@
 >
 > **Catatan penting:** angka hasil (nilai k, Silhouette, Davies-Bouldin, jumlah
 > data) pada draf ini ditulis sebagai **placeholder bertanda kurung siku**.
-> Isilah dengan angka hasil eksekusi terakhir setelah klasterisasi dijalankan
-> ulang dengan delapan fitur berbobot — jangan memakai angka dari eksekusi
-> sebelum revisi, karena pembobotan mengubah seluruh hasil.
+> Klasterisasi sudah dijalankan ulang dengan delapan fitur berbobot dan
+> menghasilkan `[JUMLAH]` = 957, `[K]` = 5, `[SIL]` = 0,284, `[DBI]` = 1,220
+> (lihat berkas 08) — TETAPI angka itu berasal dari **data simulasi seeder**,
+> bukan data riil dari Wakil Dekan III. Pakai angka tersebut hanya bila naskah
+> harus dicetak lebih dulu, disertai keterangan bahwa datanya simulasi; ganti
+> begitu data riil masuk.
 >
 > Ketentuan umum: abstrak satu paragraf, 150–250 kata, tanpa sitasi, tanpa
 > singkatan yang belum dijelaskan, dan diakhiri kata kunci 3–5 istilah.

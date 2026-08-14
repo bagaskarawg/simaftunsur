@@ -30,6 +30,7 @@ BERKAS = [
     "02-bab3-dasar-penilaian-dan-fitur.md",
     "03-bab3-rangkuman-model-dan-flowchart.md",
     "04-bab4-pengujian.md",
+    "08-bab4-hasil-klasterisasi.md",
     "05-abstrak-id-en.md",
     "06-daftar-tabel-gambar-dan-tata-tulis.md",
     "07-hki-deskripsi-ciptaan.md",

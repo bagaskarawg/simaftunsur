@@ -15,6 +15,7 @@ adalah bahan yang disalin sendiri oleh penulis ke naskahnya.
 | `05-abstrak-id-en.md` | Abstrak Bahasa Indonesia dan Bahasa Inggris | Bu Nazilah no. 10 |
 | `06-daftar-tabel-gambar-dan-tata-tulis.md` | Daftar gambar dan tabel, aturan caption, perbaikan tata letak cetak | Bu Nazilah no. 11; Pak Hasbu no. 2 & 3; Pak Tarmin no. 4 |
 | `07-hki-deskripsi-ciptaan.md` | Draf deskripsi ciptaan untuk pendaftaran hak cipta | Pak Tarmin no. 1 |
+| `08-bab4-hasil-klasterisasi.md` | Hasil eksekusi ulang 8 fitur berbobot: tabel per-k, metrik, karakteristik 5 klaster — **data masih simulasi** | — |
 | `Revisi-Sidang-SIMAFTUNSUR.docx` | Gabungan seluruh berkas di atas dalam satu dokumen Word | — |
 
 Dokumen pengujian kotak putih yang lebih rinci (perhitungan kompleksitas
@@ -39,18 +40,20 @@ powershell -ExecutionPolicy Bypass -File tools\render-flowchart.ps1
 
 ## Yang MASIH Harus Dikerjakan Sendiri
 
-1. **Menjalankan ulang klasterisasi** dengan delapan fitur berbobot, lalu
-   memperbarui seluruh angka pada BAB IV, abstrak, dan simpulan. Angka dari
-   eksekusi sebelum revisi **tidak berlaku lagi** karena pembobotan mengubah
-   ruang jarak.
+1. **Mengganti angka hasil dengan data RIIL.** Klasterisasi sudah dijalankan
+   ulang dengan delapan fitur berbobot (hasilnya di berkas 08), tetapi datanya
+   masih **simulasi seeder** karena berkas roster PMB tidak memuat IPK maupun
+   catatan SKKM. Begitu data dari WD III masuk, jalankan ulang dan ganti seluruh
+   angka pada BAB IV, abstrak, dan simpulan.
 2. **Mengisi placeholder** bertanda kurung siku pada abstrak.
-3. **Mengomunikasikan perubahan metode** (pembobotan blok dan fitur bahasa)
+3. **Menambah nama Kategori Klaster.** k terpilih = 5 sedangkan katalog hanya
+   memuat tiga nama, sehingga dua klaster bernama "Menengah (tingkat 2)" dan
+   "(tingkat 3)" yang tidak informatif. Tambahkan lewat menu Kategori Klaster.
+4. **Mengomunikasikan perubahan metode** (pembobotan blok dan fitur bahasa)
    kepada Pembimbing 1.
-4. **Menanyakan tabel konversi CEFR resmi** untuk TOEP (ke PLTI) dan ACEPT (ke
-   UGM). Selama belum diperoleh, level CEFR untuk kedua tes itu diisi manual
-   oleh operator dan hal ini sudah dinyatakan sebagai keterbatasan.
-5. **Menanyakan maksud catatan "Dosen Profesi"** dari Pak Hasbu — dari
-   penelusuran, catatan itu merupakan tawaran mengajar, bukan item revisi
-   naskah.
-6. **Memastikan kebijakan HKI kampus** sebelum mengisi bagian pemegang hak pada
+5. **Memastikan kebijakan HKI kampus** sebelum mengisi bagian pemegang hak pada
    draf deskripsi ciptaan.
+
+Tabel konversi CEFR resmi untuk **TOEP** dan **ACEPT** belum diperoleh; sesuai
+keputusan, level CEFR untuk kedua tes itu diisi manual oleh operator dan hal ini
+sudah dinyatakan terbuka sebagai keterbatasan pada berkas 02.

@@ -151,6 +151,11 @@ class TanggapanKlasterisasi(BaseModel):
     metode_pemilihan_k: str
     fitur_dipakai: list[str]
     skema_penskalaan: str
+    # Jejak pembobotan blok fitur — WAJIB ikut dikirim, kalau tidak Laravel
+    # menyimpan pembobotan=false padahal jaraknya sudah dibobot.
+    pembobotan: bool = False
+    bobot_fitur: dict[str, float] = Field(default_factory=dict)
+    bobot_blok: dict[str, float] = Field(default_factory=dict)
     random_state: int | None = None
     versi_algoritma: str | None = None
     jumlah_data: int
