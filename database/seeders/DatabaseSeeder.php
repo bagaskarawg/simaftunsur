@@ -70,36 +70,70 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Katalog default "Kategori Klaster" — nama label + rekomendasi pembinaan
-     * yang dipetakan ke hasil klaster menurut peringkat skor komposit
-     * (urutan 1 = komposit tertinggi). Dapat diubah pimpinan lewat CRUD.
+     * Katalog default "Kategori Klaster" — nama label + rekomendasi pembinaan.
+     *
+     * PENTING — dasar penamaan. Label diberikan menurut PERINGKAT SKOR KOMPOSIT
+     * (urutan 1 = komposit tertinggi), bukan menurut profil klaster. Karena
+     * profil yang menempati suatu peringkat bisa berbeda tiap eksekusi, nama di
+     * sini WAJIB bermakna sebagai JENJANG PEMBINAAN, bukan sebagai deskripsi
+     * profil tertentu (mis. "Aktivis" atau "Akademik Kuat" TIDAK boleh dipakai
+     * di sini — dua sebutan itu bisa jatuh di peringkat mana pun).
+     *
+     * Karakter khas tiap klaster tetap tersampaikan lewat kolom
+     * `ringkasan_profil` yang dibangkitkan otomatis dari skor blok akademik,
+     * non-akademik, dan bahasa.
+     *
+     * Katalog disediakan sampai LIMA jenjang karena k terpilih bisa mencapai 5
+     * atau lebih; bila katalog lebih pendek dari jumlah klaster, sistem terpaksa
+     * memberi nama darurat "Menengah (tingkat n)" yang tidak informatif.
      */
     protected function seedKategoriKlaster(): void
     {
         $definisi = [
             [
-                'nama' => 'Berprestasi',
+                'nama' => 'Unggul Menyeluruh',
                 'urutan' => 1,
                 'warna' => 'cluster-1',
-                'deskripsi' => 'Skor komposit tertinggi: akademik kuat dan/atau aktivitas non-akademik menonjol.',
-                'rekomendasi' => 'Pertahankan capaian; dorong kompetisi tingkat nasional/internasional, '
-                    .'prioritaskan untuk beasiswa prestasi, dan libatkan sebagai mentor bagi klaster lain.',
+                'deskripsi' => 'Skor komposit tertinggi — menonjol pada lebih dari satu blok penilaian '
+                    .'(akademik, non-akademik, atau bahasa) secara bersamaan.',
+                'rekomendasi' => 'Pertahankan capaian; prioritaskan sebagai kandidat mahasiswa berprestasi '
+                    .'dan kompetisi tingkat nasional/internasional; libatkan sebagai mentor bagi klaster lain.',
             ],
             [
-                'nama' => 'Menengah',
+                'nama' => 'Potensial Berkembang',
                 'urutan' => 2,
                 'warna' => 'cluster-2',
-                'deskripsi' => 'Skor komposit menengah; potensi berkembang pada salah satu dimensi.',
-                'rekomendasi' => 'Dorong keterlibatan kegiatan/organisasi dan keikutsertaan lomba agar '
-                    .'profil non-akademik meningkat; berikan bimbingan akademik terarah.',
+                'deskripsi' => 'Sudah menonjol pada satu blok penilaian, namun blok lainnya masih tertinggal '
+                    .'sehingga potensinya belum utuh.',
+                'rekomendasi' => 'Kenali blok mana yang tertinggal lewat ringkasan profil klaster, lalu arahkan '
+                    .'pembinaan tepat ke blok itu — bukan pembinaan seragam.',
             ],
             [
-                'nama' => 'Perlu Bimbingan',
+                'nama' => 'Stabil Menengah',
                 'urutan' => 3,
                 'warna' => 'cluster-3',
-                'deskripsi' => 'Skor komposit terendah: akademik dan aktivitas non-akademik sama-sama perlu perhatian.',
-                'rekomendasi' => 'Pendampingan akademik intensif (perwalian/remedial), dorong keikutsertaan '
-                    .'kegiatan dasar, dan pantau perkembangan IPK tiap semester.',
+                'deskripsi' => 'Berada di sekitar rata-rata pada seluruh blok; tidak bermasalah, tetapi juga '
+                    .'belum menonjol di mana pun.',
+                'rekomendasi' => 'Beri pemicu keterlibatan: tawarkan kepanitiaan, lomba tingkat fakultas, atau '
+                    .'pelatihan bahasa agar keluar dari zona rata-rata.',
+            ],
+            [
+                'nama' => 'Perlu Penguatan',
+                'urutan' => 4,
+                'warna' => 'cluster-4',
+                'deskripsi' => 'Berada di bawah rata-rata pada sebagian besar blok, namun belum menunjukkan '
+                    .'gejala penurunan yang mengkhawatirkan.',
+                'rekomendasi' => 'Perkuat lewat perwalian terjadwal dan penugasan kegiatan berskala kecil yang '
+                    .'terukur; pantau agar tidak turun ke jenjang berikutnya.',
+            ],
+            [
+                'nama' => 'Prioritas Pendampingan',
+                'urutan' => 5,
+                'warna' => 'cluster-5',
+                'deskripsi' => 'Skor komposit terendah — umumnya disertai IPK rendah, tren menurun, dan nilai '
+                    .'yang fluktuatif antar-semester.',
+                'rekomendasi' => 'Pendampingan akademik intensif (perwalian rutin, remedial, konseling), '
+                    .'evaluasi beban studi, dan pemantauan IPK tiap semester.',
             ],
         ];
 
@@ -107,6 +141,12 @@ class DatabaseSeeder extends Seeder
         foreach ($definisi as $isi) {
             KlasterisasiKategori::firstOrCreate(['nama' => $isi['nama']], [...$isi, 'aktif' => true]);
         }
+
+        // Katalog lama (tiga jenjang) dinonaktifkan — bukan dihapus, agar label
+        // pada eksekusi klasterisasi terdahulu tetap dapat ditelusuri.
+        KlasterisasiKategori::query()
+            ->whereIn('nama', ['Berprestasi', 'Menengah', 'Perlu Bimbingan'])
+            ->update(['aktif' => false]);
     }
 
     /**

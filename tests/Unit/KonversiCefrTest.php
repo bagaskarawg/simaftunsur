@@ -71,6 +71,25 @@ it('menjepit skor di luar tabel ke band terdekat', function () {
         ->and($terlaluTinggi['posisi'])->toBe(1.0);
 });
 
+it('menahan skor di celah antar-band pada band yang lebih rendah', function (string $jenis, float $skor, string $level) {
+    // Tabel CEFR memiliki celah antar-band (mis. IELTS B1 berakhir 5,5 dan B2
+    // mulai 6,0). Skor di celah itu BELUM mencapai ambang band berikutnya,
+    // sehingga harus tetap dihitung sebagai band di bawahnya — bukan melompat
+    // ke level tertinggi.
+    $hasil = SertifikatBahasa::konversiCefr($jenis, $skor);
+
+    expect($hasil['level'])->toBe($level)
+        ->and($hasil['posisi'])->toBe(1.0);
+})->with([
+    ['ielts', 4.75, 'A2'],
+    ['ielts', 5.75, 'B1'],
+    ['ielts', 6.75, 'B2'],
+    ['ielts', 8.25, 'C1'],
+    ['toefl_ibt_2026', 1.75, 'A1'],
+    ['toefl_ibt_2026', 3.75, 'B1'],
+    ['toefl_ibt_2026', 5.75, 'C1'],
+]);
+
 it('mengembalikan null untuk tes yang belum punya tabel konversi resmi', function () {
     expect(SertifikatBahasa::konversiCefr('toep', 500))->toBeNull()
         ->and(SertifikatBahasa::konversiCefr('acept', 500))->toBeNull();

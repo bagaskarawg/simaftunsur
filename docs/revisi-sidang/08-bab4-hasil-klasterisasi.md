@@ -103,43 +103,51 @@ yang memang berupa gradasi, bukan kelompok yang terpisah alami.
 
 **Tabel 4.x** Skor blok dan label tiap klaster
 
-| Klaster | Skor akademik | Skor non-akademik | Skor bahasa | Skor komposit | Label |
-|---:|---:|---:|---:|---:|---|
-| 3 | 0,241 | 0,544 | 0,565 | **0,412** | Berprestasi |
-| 0 | 0,123 | −0,195 | 0,463 | 0,080 | Menengah |
-| 1 | −0,128 | 0,538 | −0,383 | 0,054 | Menengah (tingkat 2) |
-| 2 | 0,201 | −0,141 | −0,366 | −0,032 | Menengah (tingkat 3) |
-| 4 | −0,339 | −0,167 | −0,089 | −0,229 | Perlu Bimbingan |
+| Peringkat | Klaster | Skor akademik | Skor non-akademik | Skor bahasa | Skor komposit | Label |
+|---:|---:|---:|---:|---:|---:|---|
+| 1 | 3 | 0,241 | 0,544 | 0,565 | **0,412** | Unggul Menyeluruh |
+| 2 | 0 | 0,123 | −0,195 | 0,463 | 0,080 | Potensial Berkembang |
+| 3 | 1 | −0,128 | 0,538 | −0,383 | 0,054 | Stabil Menengah |
+| 4 | 2 | 0,201 | −0,141 | −0,366 | −0,032 | Perlu Penguatan |
+| 5 | 4 | −0,339 | −0,167 | −0,089 | −0,229 | Prioritas Pendampingan |
+
+> **Cara label diberikan.** Nama label ditentukan oleh **peringkat skor
+> komposit**, bukan oleh profil klaster. Karena itu katalog Kategori Klaster
+> memakai nama berjenjang (Unggul Menyeluruh → Prioritas Pendampingan) dan bukan
+> nama profil seperti "Aktivis" atau "Akademik Kuat" — sebutan profil semacam itu
+> dapat jatuh pada peringkat mana pun sehingga akan menyesatkan bila dipakai
+> sebagai nama katalog. Karakter khas tiap klaster tetap tersampaikan melalui
+> kolom ringkasan profil yang dibangkitkan otomatis dari ketiga skor blok.
 
 *(Skor blok merupakan rata-rata berbobot skor baku centroid; nilai 0 berarti
 setara rata-rata populasi, positif di atas rata-rata, negatif di bawahnya.)*
 
 ### Deskripsi Naratif Tiap Klaster
 
-**Klaster 3 — Berprestasi (87 mahasiswa, 9,1%).** Menonjol pada ketiga blok
+**Klaster 3 — Unggul Menyeluruh (87 mahasiswa, 9,1%).** Menonjol pada ketiga blok
 sekaligus: IPK rata-rata tertinggi (3,485), skor non-akademik tinggi (prestasi
 24,1; kegiatan 36,1; pengabdian 27,4), dan kemampuan bahasa tertinggi (4,12
 setara B2). Kelompok ini adalah kandidat utama untuk mahasiswa berprestasi,
 kompetisi tingkat nasional, dan beasiswa prestasi.
 
-**Klaster 0 — Menengah dengan bahasa kuat (247 mahasiswa, 25,8%).** IPK
+**Klaster 0 — Potensial Berkembang (247 mahasiswa, 25,8%).** IPK
 memadai (3,282) dan kemampuan bahasa tinggi (3,79 setara B1 akhir), namun
 aktivitas non-akademiknya paling rendah di antara seluruh klaster. Ini persis
 kasus yang dimaksud pembimbing: **IPK bagus tidak otomatis berarti berprestasi**.
 Strategi pembinaan yang tepat adalah mendorong keterlibatan pada organisasi dan
 kompetisi.
 
-**Klaster 1 — Aktivis dengan akademik menengah (140 mahasiswa, 14,6%).** Skor
+**Klaster 1 — Stabil Menengah (140 mahasiswa, 14,6%).** Skor
 non-akademik sangat tinggi (setara klaster Berprestasi), tetapi IPK di bawah
 rata-rata (2,816) dan kemampuan bahasa terendah (1,00 — seluruhnya hasil
 imputasi). Kelompok ini membutuhkan pendampingan akademik agar keaktifannya
 tidak mengorbankan studi.
 
-**Klaster 2 — Akademik baik, aktivitas rendah (241 mahasiswa, 25,2%).** IPK
+**Klaster 2 — Perlu Penguatan (241 mahasiswa, 25,2%).** IPK
 tinggi (3,406) namun aktivitas non-akademik dan kemampuan bahasa sama-sama
 rendah. Berbeda dari Klaster 0 justru pada kemampuan bahasanya.
 
-**Klaster 4 — Perlu Bimbingan (242 mahasiswa, 25,3%).** Satu-satunya klaster
+**Klaster 4 — Prioritas Pendampingan (242 mahasiswa, 25,3%).** Satu-satunya klaster
 dengan **tren IPK negatif** (−0,015), IPK terendah (2,514), dan konsistensi
 paling fluktuatif (0,136). Kombinasi IPK menurun dan fluktuatif menjadikan
 kelompok ini prioritas pendampingan akademik intensif.
@@ -150,25 +158,43 @@ kelompok ini prioritas pendampingan akademik intensif.
 
 Empat hal harus dinyatakan terbuka pada naskah:
 
-1. **Fitur bahasa nyaris tidak membawa informasi pembeda.** Sistem melaporkan
-   **525 dari 957 mahasiswa (54,9%)** tidak memiliki sertifikat bahasa yang
-   berlaku sehingga skor F8 mereka diimputasi pada level terendah. Karena
-   melebihi separuh data, blok bahasa yang berbobot 20% sebagian besar hanya
-   membedakan "punya sertifikat" versus "tidak punya", bukan tingkat kemampuan
-   bahasa yang sebenarnya. Ini terlihat jelas pada Klaster 1 dan 2 yang skor
-   bahasanya 1,00 dan 1,06.
+1. **Fitur bahasa sebagian besar mengukur kepemilikan sertifikat, bukan tingkat
+   kemampuan.** Sistem melaporkan **525 dari 957 mahasiswa (54,9%)** tidak
+   memiliki sertifikat yang berlaku sehingga skor F8 mereka diimputasi pada
+   level terendah (A1 = 1,00).
+
+   Dampaknya dapat diukur melalui penguraian ragam (*variance decomposition*)
+   nilai F8:
+
+   | Komponen ragam | Nilai | Proporsi |
+   |---|---:|---:|
+   | Ragam total F8 | 2,1731 | 100% |
+   | Ragam **antar-kelompok** (punya vs tidak punya sertifikat) | 1,9385 | **89,2%** |
+   | Ragam **dalam kelompok pemegang sertifikat** | 0,5198 | 10,8% |
+
+   Artinya hampir sembilan dari sepuluh bagian ragam fitur F8 berasal dari
+   perbedaan "punya sertifikat versus tidak", dan hanya sekitar sepersepuluh
+   dari perbedaan tingkat kemampuan yang sesungguhnya. Kelemahan ini bukan
+   akibat kesalahan perhitungan, melainkan konsekuensi langsung dari cakupan
+   data yang baru 45%.
+
+   Perlu dicatat pula bahwa mahasiswa yang **benar-benar diuji dan memperoleh
+   A1** memiliki nilai F8 yang persis sama (1,00) dengan mahasiswa yang **tidak
+   pernah diuji sama sekali**. Keduanya tidak dapat dibedakan oleh fitur ini —
+   suatu keterbatasan yang harus dinyatakan terbuka.
 
 2. **Pembobotan mengubah hasil.** Angka pada eksekusi ini tidak dapat
    dibandingkan langsung dengan eksekusi sebelum revisi yang seluruh fiturnya
    berbobot sama. Sistem menyematkan peringatan ini otomatis pada tiap eksekusi
    berbobot.
 
-3. **Penamaan klaster belum memadai untuk k = 5.** Katalog Kategori Klaster saat
-   ini hanya memuat tiga nama (Berprestasi, Menengah, Perlu Bimbingan), sehingga
-   dua klaster menengah bernama "Menengah (tingkat 2)" dan "(tingkat 3)" yang
-   tidak informatif. Tambahkan nama yang lebih bermakna lewat menu Kategori
-   Klaster, misalnya "Akademik Kuat, Aktivitas Rendah" dan "Aktivis, Akademik
-   Perlu Perhatian".
+3. **Silhouette tertinggi tidak berada pada k terpilih.** Nilai tertinggi justru
+   di k = 2. Hal ini lazim: Silhouette mengukur ketegasan pemisahan, dan
+   pembelahan paling kasar hampir selalu paling tegas terpisah. Karena itu
+   Elbow yang dipakai sebagai penentu k, sedangkan Silhouette dan
+   Davies-Bouldin tetap dilaporkan sebagai metrik evaluasi mutu — bukan
+   dihapus. Menghapus keduanya akan meninggalkan klaster tanpa bukti mutu sama
+   sekali, karena data tidak berlabel sehingga akurasi tidak dapat dihitung.
 
 4. **Data masih simulasi.** Sebagaimana peringatan di kepala dokumen ini,
    seluruh angka wajib dihitung ulang begitu data riil tersedia.

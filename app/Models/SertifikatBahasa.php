@@ -120,24 +120,34 @@ class SertifikatBahasa extends Model
             return null;
         }
 
+        $levelSebelumnya = null;
+
         foreach ($tabel as $level => [$bawah, $atas]) {
-            if ($skor >= $bawah && $skor <= $atas) {
+            if ($skor < $bawah) {
+                // Dua kemungkinan:
+                //  a) di bawah band terendah → level terendah, posisi 0;
+                //  b) jatuh di CELAH antara dua band (mis. IELTS 5,75 yang
+                //     berada di antara B1 [5,0–5,5] dan B2 [6,0–6,5]). Skor
+                //     seperti itu BELUM mencapai ambang band berikutnya,
+                //     sehingga tetap dihitung sebagai band sebelumnya dengan
+                //     posisi penuh — bukan dinaikkan ke band yang lebih tinggi.
+                return $levelSebelumnya === null
+                    ? ['level' => (string) $level, 'posisi' => 0.0]
+                    : ['level' => $levelSebelumnya, 'posisi' => 1.0];
+            }
+
+            if ($skor <= $atas) {
                 // Band dengan satu titik saja (mis. iBT 2026 level C2) → posisi penuh.
                 $lebar = (float) $atas - (float) $bawah;
                 $posisi = $lebar > 0 ? ($skor - (float) $bawah) / $lebar : 1.0;
 
                 return ['level' => (string) $level, 'posisi' => round($posisi, 3)];
             }
+
+            $levelSebelumnya = (string) $level;
         }
 
-        // Skor di luar seluruh band: di bawah band terendah → level terendah,
-        // di atas band tertinggi → level tertinggi (posisi penuh).
-        $levelTerendah = (string) array_key_first($tabel);
-        $levelTertinggi = (string) array_key_last($tabel);
-        $batasBawah = (float) $tabel[$levelTerendah][0];
-
-        return $skor < $batasBawah
-            ? ['level' => $levelTerendah, 'posisi' => 0.0]
-            : ['level' => $levelTertinggi, 'posisi' => 1.0];
+        // Skor melampaui band tertinggi → level tertinggi, posisi penuh.
+        return ['level' => (string) array_key_last($tabel), 'posisi' => 1.0];
     }
 }
