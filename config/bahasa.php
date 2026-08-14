@@ -68,9 +68,16 @@ return [
 
     /*
     | Nilai fitur bagi mahasiswa yang TIDAK memiliki sertifikat berlaku.
-    | Diperlakukan sebagai A1 (kemampuan tidak terverifikasi) — asumsi
-    | konservatif, ditandai `bahasa_diimputasi` pada snapshot fitur agar
-    | jejaknya auditable dan dapat dilaporkan apa adanya.
+    | Diperlakukan sebagai A1 (kemampuan BELUM TERVERIFIKASI — bukan terbukti
+    | rendah), ditandai `bahasa_diimputasi` pada snapshot fitur agar jejaknya
+    | auditable dan dapat dilaporkan apa adanya.
+    |
+    | JANGAN diubah menjadi 0. Pemegang sertifikat bernilai minimal 2,0; menaruh
+    | kelompok tanpa sertifikat di 0 melebarkan jurang antar-kelompok dari satu
+    | tingkat menjadi dua, sehingga porsi ragam fitur yang benar-benar mengukur
+    | kemampuan turun dari 10,8% menjadi 6,2% (diukur atas 957 mahasiswa).
+    | Logika "nol poin bila tanpa bukti" berlaku pada PENSKORAN (modul
+    | Penyaringan Kandidat), bukan pada pembentukan fitur berbasis JARAK.
     */
     'nilai_tanpa_sertifikat' => 1.0,
 

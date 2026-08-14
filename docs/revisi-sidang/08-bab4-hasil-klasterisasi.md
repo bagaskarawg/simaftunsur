@@ -138,14 +138,17 @@ Strategi pembinaan yang tepat adalah mendorong keterlibatan pada organisasi dan
 kompetisi.
 
 **Klaster 1 — Stabil Menengah (140 mahasiswa, 14,6%).** Skor
-non-akademik sangat tinggi (setara klaster Berprestasi), tetapi IPK di bawah
-rata-rata (2,816) dan kemampuan bahasa terendah (1,00 — seluruhnya hasil
-imputasi). Kelompok ini membutuhkan pendampingan akademik agar keaktifannya
-tidak mengorbankan studi.
+non-akademik sangat tinggi (setara klaster peringkat teratas), tetapi IPK di
+bawah rata-rata (2,816) dan **seluruh anggotanya belum memiliki sertifikat
+bahasa yang berlaku** (F8 = 1,00 tanpa kecuali). Perlu ditegaskan: angka itu
+berarti kemampuan bahasanya **belum terverifikasi**, bukan terbukti rendah.
+Kelompok ini membutuhkan pendampingan akademik agar keaktifannya tidak
+mengorbankan studi, sekaligus dorongan untuk mengikuti tes bahasa.
 
 **Klaster 2 — Perlu Penguatan (241 mahasiswa, 25,2%).** IPK
-tinggi (3,406) namun aktivitas non-akademik dan kemampuan bahasa sama-sama
-rendah. Berbeda dari Klaster 0 justru pada kemampuan bahasanya.
+tinggi (3,406) namun aktivitas non-akademik rendah dan hampir seluruh anggotanya
+juga belum bersertifikat bahasa (F8 = 1,06). Berbeda dari Klaster 0 justru pada
+status verifikasi bahasanya.
 
 **Klaster 4 — Prioritas Pendampingan (242 mahasiswa, 25,3%).** Satu-satunya klaster
 dengan **tren IPK negatif** (−0,015), IPK terendah (2,514), dan konsistensi
@@ -183,6 +186,45 @@ Empat hal harus dinyatakan terbuka pada naskah:
    pernah diuji sama sekali**. Keduanya tidak dapat dibedakan oleh fitur ini —
    suatu keterbatasan yang harus dinyatakan terbuka.
 
+   **Penafsiran yang benar atas fitur F8.** Karena kondisi di atas, F8 lebih
+   tepat dibaca sebagai **"kemampuan bahasa terverifikasi"**, bukan "kemampuan
+   bahasa". Konsekuensi pembacaannya:
+
+   - Nilai terendah (1,00) berarti **belum terverifikasi**, BUKAN "kemampuan
+     bahasanya rendah". Menyimpulkan yang kedua adalah kekeliruan penafsiran.
+   - Klaster yang skor bahasanya rendah menandakan kelompok mahasiswa yang
+     **perlu didorong mengikuti tes bahasa**, dan itu sendiri merupakan tindakan
+     pembinaan yang sah bagi Wakil Dekan III.
+   - Begitu cakupan sertifikat meningkat, makna fitur ini akan bergeser dengan
+     sendirinya dari "status verifikasi" menuju "tingkat kemampuan". Karena itu
+     proporsi imputasi wajib dilaporkan pada setiap eksekusi, dan sistem
+     melakukannya secara otomatis.
+
+   **Mengapa nilai imputasi tidak diubah menjadi 0.** Sempat dipertimbangkan
+   memberi nilai 0 kepada mahasiswa tanpa sertifikat, mengikuti logika penskoran
+   Mawapres (tidak ada bukti berarti tidak memperoleh poin untuk komponen bahasa
+   yang berbobot 20%). Pengujian menunjukkan langkah itu justru **memperburuk**
+   keadaan:
+
+   | Nilai imputasi | Ragam dari "punya vs tidak" | Ragam dari beda kemampuan |
+   |---|---:|---:|
+   | **A1 = 1,00 (dipakai)** | 89,2% | **10,8%** |
+   | 0,00 | 93,8% | 6,2% |
+
+   Sebabnya: pemegang sertifikat bernilai minimal 2,00. Menempatkan kelompok
+   tanpa sertifikat di 1,00 menyisakan jarak satu tingkat, sedangkan menempatkan
+   di 0,00 melebarkannya menjadi dua tingkat — jurang antar-kelompok makin besar
+   sehingga porsi ragam yang benar-benar mengukur kemampuan tergerus dari 10,8%
+   menjadi 6,2%.
+
+   Perbedaan ini berakar pada perbedaan kerangka. Pada **penskoran** (Mawapres,
+   penyaringan kandidat), komponen dijumlahkan sehingga "nol poin" bermakna
+   "tidak memperoleh nilai". Pada **klasterisasi**, yang dihitung adalah JARAK
+   sehingga nilai 0 tidak berarti "tidak dapat poin" melainkan "ditempatkan jauh
+   dari yang lain". Logika "nol poin bila tanpa bukti" tetap tepat dan memang
+   dipakai pada modul Penyaringan Kandidat — bukan pada pembentukan fitur
+   klasterisasi.
+
 2. **Pembobotan mengubah hasil.** Angka pada eksekusi ini tidak dapat
    dibandingkan langsung dengan eksekusi sebelum revisi yang seluruh fiturnya
    berbobot sama. Sistem menyematkan peringatan ini otomatis pada tiap eksekusi
@@ -201,7 +243,70 @@ Empat hal harus dinyatakan terbuka pada naskah:
 
 ---
 
-## 4.x.6 Nilai untuk Mengisi Abstrak
+## 4.x.6 Analisis Sensitivitas: Uji Beda yang Dapat Menyesatkan
+
+Uji beda Kruskal-Wallis dipakai untuk memastikan setiap fitur benar-benar
+membedakan klaster. Pada eksekusi utama, seluruh delapan fitur memberi hasil
+signifikan (p < 0,001), dan **skor bahasa justru memperoleh statistik H
+TERTINGGI**. Sekilas hal itu terbaca sebagai "fitur bahasa adalah pembeda
+terkuat". Kesimpulan tersebut **keliru**, dan berikut pembuktiannya.
+
+### Uji Pembanding
+
+Pipeline dijalankan ulang pada subhimpunan **432 mahasiswa yang memiliki
+sertifikat bahasa berlaku**. Pada subhimpunan itu tidak ada satu pun nilai
+imputasi, sehingga seluruh ragam F8 berasal dari perbedaan kemampuan yang
+benar-benar terukur. Seluruh parameter lain dipertahankan sama.
+
+**Tabel 4.x** Perbandingan statistik Kruskal-Wallis fitur skor bahasa
+
+| Eksekusi | Populasi | Nilai F8 | Statistik H | Kedudukan di antara 8 fitur |
+|---|---:|---|---:|---|
+| Utama | 957 mahasiswa | 54,9% hasil imputasi | **669,39** | **Tertinggi** |
+| Pembanding | 432 pemegang sertifikat | 100% terukur | 200,67 | Menengah |
+
+Sebaran centroid skor bahasa antar-klaster memperjelas duduk perkaranya:
+
+| Eksekusi | Centroid F8 tiap klaster |
+|---|---|
+| Utama | 3,79 · **1,00** · **1,06** · 4,12 · 1,97 |
+| Pembanding | 4,17 · 4,26 · 3,11 · 3,85 |
+
+### Pembacaan
+
+Pada eksekusi utama, dua klaster terkunci pada nilai ~1,00 karena seluruh
+anggotanya belum bersertifikat. Pembelahan semacam itu **sangat tajam secara
+statistik namun kosong secara makna**: yang dibedakan bukan tingkat kemampuan,
+melainkan ada-tidaknya dokumen. Justru ketajaman itulah yang membuat statistik H
+melonjak menjadi yang tertinggi.
+
+Sebaliknya, pada eksekusi pembanding nilai H turun menjadi 200,67 — sejajar
+fitur-fitur lain — sementara centroid tersebar wajar pada rentang B1 sampai B2.
+Di sinilah F8 benar-benar bekerja sebagaimana dimaksud.
+
+### Simpulan Metodologis
+
+Temuan ini memberi peringatan yang berlaku umum, bukan hanya untuk penelitian
+ini: **signifikansi statistik tidak dengan sendirinya berarti kebermaknaan.**
+Sebuah fitur dapat memperoleh nilai uji beda tertinggi justru pada kondisi ia
+paling tidak informatif. Karena itu hasil uji Kruskal-Wallis pada laporan ini
+tidak dibaca sendirian, melainkan selalu disandingkan dengan sebaran centroid
+dan proporsi data terimputasi.
+
+> **Catatan atas eksekusi pembanding.** Angka pada subbab ini berasal dari
+> analisis sensitivitas, **bukan** hasil pokok penelitian. Sejumlah keterbatasan
+> melekat padanya: (1) 432 mahasiswa tersebut **bukan sampel acak** melainkan
+> kelompok yang memilih sendiri untuk mengikuti tes, sehingga kemungkinan besar
+> berbeda secara sistematis dari populasi dan hasilnya tidak dapat
+> digeneralisasi; (2) mutu klasternya lebih rendah (Silhouette 0,236;
+> Davies-Bouldin 1,330; Jaccard 0,876) dibanding eksekusi utama; dan (3) datanya
+> masih simulasi, sehingga pola keterkaitan antara kemampuan bahasa dan capaian
+> akademik pada eksekusi ini **tidak boleh ditafsirkan sebagai temuan** — pola
+> tersebut ditentukan oleh cara data simulasi dibangkitkan.
+
+---
+
+## 4.x.7 Nilai untuk Mengisi Abstrak
 
 Bila naskah harus dicetak sebelum data riil tersedia, isi placeholder abstrak
 dengan nilai berikut **disertai keterangan bahwa data bersifat simulasi**:

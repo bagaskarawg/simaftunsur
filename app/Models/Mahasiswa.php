@@ -164,13 +164,18 @@ class Mahasiswa extends Model
     }
 
     /**
-     * Skor Bahasa (fitur F8) — urutan CEFR + posisi dalam band, dari sertifikat
-     * berlaku terbaik.
+     * Skor Bahasa TERVERIFIKASI (fitur F8) — urutan CEFR + posisi dalam band,
+     * dari sertifikat berlaku terbaik.
      *
      * Mahasiswa tanpa sertifikat berlaku diberi nilai
-     * `bahasa.nilai_tanpa_sertifikat` (A1 = 1,0): kemampuannya tidak
-     * terverifikasi, bukan terbukti rendah. Asumsi konservatif ini WAJIB
-     * dilaporkan sebagai keterbatasan — lihat `bahasaDiimputasi()`.
+     * `bahasa.nilai_tanpa_sertifikat` (A1 = 1,0): kemampuannya BELUM
+     * TERVERIFIKASI, bukan terbukti rendah — dua hal yang tidak boleh
+     * dipertukarkan saat menafsirkan hasil klaster.
+     *
+     * Selama cakupan sertifikat belum menyeluruh, fitur ini sebagian besar
+     * membedakan STATUS VERIFIKASI alih-alih tingkat kemampuan; proporsi
+     * imputasinya WAJIB dilaporkan tiap eksekusi (lihat `bahasaDiimputasi()`
+     * dan peringatan otomatis pada orchestrator).
      */
     public function skorBahasa(): float
     {

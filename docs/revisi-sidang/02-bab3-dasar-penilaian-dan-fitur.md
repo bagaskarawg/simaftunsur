@@ -44,7 +44,7 @@ algoritma K-Means yang bersifat *unsupervised*.
 | F5 | Skor prestasi | Non-akademik | poin | Rubrik Tabel 3.x-A |
 | F6 | Skor kegiatan & organisasi | Non-akademik | poin | Rubrik Tabel 3.x-B |
 | F7 | Skor pengabdian & hibah | Non-akademik | poin | Rubrik Tabel 3.x-C |
-| F8 | Skor bahasa | Bahasa | level CEFR | Konversi Tabel 3.x-D |
+| F8 | Skor bahasa terverifikasi | Bahasa | level CEFR | Konversi Tabel 3.x-D |
 
 Fitur F3 (tren) dihitung sebagai kemiringan garis regresi linear sederhana IPK
 terhadap urutan semester; nilai positif berarti IPK cenderung naik. Fitur F4
@@ -204,6 +204,52 @@ F8          = 3 + 0,4878 = 3,49
 3. Mahasiswa **tanpa sertifikat berlaku** diberi nilai terendah, yakni A1
    (F8 = 1,0). Nilai ini merupakan **imputasi**, bukan hasil pengukuran, dan
    setiap barisnya ditandai pada basis data agar dapat dilaporkan apa adanya.
+
+### Penamaan dan Penafsiran Fitur F8
+
+Selama cakupan sertifikat belum menyeluruh, fitur F8 lebih tepat disebut
+**"kemampuan bahasa terverifikasi"** daripada sekadar "kemampuan bahasa". Sebutan
+ini bukan penghalusan istilah, melainkan cerminan apa yang benar-benar diukur:
+selama sebagian besar mahasiswa belum bersertifikat, nilai fitur ini sebagian
+besar membedakan **status verifikasi**, bukan tingkat kemampuan. Buktinya
+terukur dan disajikan pada BAB IV melalui penguraian ragam.
+
+Aturan pembacaannya:
+
+- Nilai terendah berarti **belum terverifikasi**, BUKAN "kemampuan bahasanya
+  rendah". Kedua hal itu berbeda dan tidak boleh dipertukarkan.
+- Klaster dengan skor bahasa rendah menandai kelompok yang **perlu didorong
+  mengikuti tes bahasa** — sebuah tindakan pembinaan yang sah, bukan sekadar
+  kekurangan data.
+- Makna fitur ini akan bergeser dengan sendirinya menuju "tingkat kemampuan"
+  seiring bertambahnya cakupan sertifikat. Karena itu **proporsi imputasi wajib
+  dilaporkan pada setiap eksekusi**, dan sistem melakukannya otomatis.
+
+### Mengapa Nilai Imputasi Bukan Nol
+
+Alternatif yang sempat dipertimbangkan adalah memberi nilai **0** kepada
+mahasiswa tanpa sertifikat, mengikuti logika penskoran Mawapres: tidak ada bukti
+berarti tidak memperoleh poin pada komponen bahasa yang berbobot 20%. Logika itu
+benar **untuk penskoran**, tetapi keliru bila diterapkan pada pembentukan fitur
+klasterisasi.
+
+Alasannya terletak pada perbedaan kerangka kerja:
+
+| | Penskoran (Mawapres, penyaringan kandidat) | Klasterisasi K-Means |
+|---|---|---|
+| Yang dihitung | Penjumlahan komponen berbobot | Jarak antar-objek |
+| Makna nilai 0 | Tidak memperoleh poin | Ditempatkan sangat jauh dari objek lain |
+| Akibat memberi 0 | Wajar dan adil | Memperlebar jurang antar-kelompok |
+
+Pengujian atas data menunjukkan pemberian nilai 0 justru memperburuk: porsi ragam
+fitur yang benar-benar mengukur kemampuan turun dari 10,8% menjadi 6,2%, karena
+jarak antara kelompok bersertifikat (bernilai minimal 2,0) dan kelompok tanpa
+sertifikat melebar dari satu tingkat menjadi dua tingkat. Perbandingan lengkapnya
+disajikan pada BAB IV.
+
+Logika "nol poin bila tanpa bukti" tetap diterapkan pada tempat yang tepat, yaitu
+**modul Penyaringan Kandidat**, di mana yang dinilai memang pemenuhan syarat —
+bukan jarak antar-mahasiswa.
 
 ### Keterbatasan yang Diakui
 
