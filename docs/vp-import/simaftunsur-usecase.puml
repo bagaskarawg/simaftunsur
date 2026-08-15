@@ -14,6 +14,13 @@ skinparam actorStyle awesome
 skinparam packageStyle rectangle
 left to right direction
 
+' Kerapatan tata letak diatur agar rasio gambar (lebar : tinggi) mendekati
+' rasio A4 TEGAK (0,71). Dengan begitu diagram muat satu halaman penuh dalam
+' posisi tegak dan TIDAK perlu diputar — berbeda dari ERD-Lengkap yang rasionya
+' mendatar (1,39) sehingga justru harus diputar 90 derajat saat dicetak.
+skinparam nodesep 8
+skinparam ranksep 40
+
 ' Aktor umum "Pengguna" digeneralisasi oleh 6 peran (mengurangi garis asosiasi
 ' untuk use case bersama; generalisasi aktor = notasi UML baku).
 actor "Pengguna" as user

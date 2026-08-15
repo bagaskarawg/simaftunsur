@@ -125,6 +125,44 @@ Menindaklanjuti catatan Pak Hasbu "hasil cetakan, kurang enter":
 
 ---
 
+## 4a. Penentuan Orientasi Gambar Berukuran Besar
+
+Diagram yang padat dicetak satu halaman penuh. Orientasinya ditentukan oleh
+**rasio gambar** (lebar dibagi tinggi), bukan oleh selera tata letak. Halaman
+naskah tetap **tegak** (*portrait*) sehingga nomor halaman, margin, dan kepala
+halaman tidak berubah; yang diputar hanya objek gambarnya.
+
+| Rasio gambar | Bentuk | Perlakuan cetak |
+|---|---|---|
+| Mendekati 1,41 | Mendatar | Putar gambar 90 derajat berlawanan arah jarum jam, muat satu halaman penuh |
+| Mendekati 0,71 | Tegak | Biarkan tegak, perbesar hingga lebar penuh area teks |
+| Lebih dari 2,0 | Sangat memanjang | Pecah menjadi beberapa gambar per modul |
+
+Rasio gambar yang dipakai pada naskah ini:
+
+| Gambar | Ukuran piksel | Rasio | Perlakuan |
+|---|---|---|---|
+| ERD Lengkap | 2624 x 1894 | 1,39 | Diputar 90 derajat, satu halaman penuh |
+| Class Diagram Pendukung | 3367 x 1431 | 2,35 | Diputar 90 derajat, atau dipecah bila teks masih kecil |
+| Class Diagram Fokus | 2523 x 2131 | 1,18 | Diputar 90 derajat, satu halaman penuh |
+| Use Case Diagram Sistem | 2014 x 3288 | 0,61 | Tetap tegak, satu halaman penuh |
+| Use Case Diagram Modul Fokus | 1287 x 1806 | 0,71 | Tetap tegak, lebar penuh area teks |
+| Rangkuman Model | 1659 x 1643 | 1,01 | Tetap tegak, lebar penuh area teks |
+
+Ketentuan tambahan bagi gambar yang diputar:
+
+1. **Keterangan gambar ikut diputar** bersama gambarnya dan diletakkan pada sisi
+   yang menjadi bagian bawah setelah diputar. Keterangan yang tetap mendatar
+   sementara gambarnya terputar akan terbaca sebagai salah tata letak.
+   Cara paling aman di Word: masukkan gambar dan keterangannya ke dalam satu
+   **kotak teks**, lalu putar kotak teks tersebut.
+2. **Arah putaran dibuat seragam** di seluruh naskah, yaitu berlawanan arah jarum
+   jam, sehingga pembaca selalu memutar naskah ke arah yang sama.
+3. **Nomor halaman tidak ikut diputar** karena orientasi halaman tetap tegak.
+4. **Entri pada Daftar Gambar tetap mendatar** dan tidak terpengaruh putaran.
+
+---
+
 ## 5. Daftar Periksa Sebelum Cetak
 
 - [ ] Seluruh gambar dan tabel bernomor urut tanpa nomor yang terlewat

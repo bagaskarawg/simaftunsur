@@ -46,11 +46,18 @@ if (-not (Test-Path $jar) -or (Get-Item $jar).Length -lt 5MB) {
 # DPI dinaikkan dari bawaan 96 ke 150 (catatan sidang: "gambar diperbesar")
 # agar teks diagram tetap tajam saat dicetak pada naskah.
 $dpi = 150
+
+# PENTING: batas bawaan PlantUML adalah 4096 piksel per sisi. Bila terlampaui,
+# gambar DIPOTONG DIAM-DIAM tanpa pesan galat — cacat ini pernah membuat
+# UC-SIMAFTUNSUR (tinggi asli 4474 px) kehilangan bagian bawahnya. Batas
+# dinaikkan agar seluruh diagram tergambar utuh.
+$batasPiksel = 16384
+
 Write-Host "[2/2] Merender seluruh diagram PlantUML (.puml) ke docs\gambar (dpi $dpi) ..."
 $daftar = Get-ChildItem (Join-Path $akar 'docs\vp-import\*.puml') | Sort-Object Name
 foreach ($f in $daftar) {
     Write-Host "      - $($f.Name)"
-    & java -jar $jar -charset UTF-8 -tpng "-Sdpi=$dpi" -o $keluar $f.FullName
+    & java "-DPLANTUML_LIMIT_SIZE=$batasPiksel" -jar $jar -charset UTF-8 -tpng "-Sdpi=$dpi" -o $keluar $f.FullName
     if ($LASTEXITCODE -ne 0) { throw "PlantUML gagal merender $($f.Name)" }
 }
 
