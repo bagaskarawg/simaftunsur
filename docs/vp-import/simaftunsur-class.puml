@@ -129,6 +129,17 @@ class KlasterisasiAnggota {
   +pca_y : Float
 }
 
+class KlasterisasiKategori {
+  +id : Integer
+  +nama : String
+  +urutan : Integer
+  +deskripsi : String
+  +rekomendasi : String
+  +warna : String
+  +aktif : Boolean
+  +{static} katalogAktif() : Array
+}
+
 class KlasterisasiService <<service>> {
   +{static} MIN_CATATAN_IPK : Integer
   +{static} VOLUME_IDEAL_MIN : Integer
@@ -139,6 +150,12 @@ class KlasterisasiService <<service>> {
   #snapshotFitur() : Array
   #simpan()
 }
+
+note bottom of ProgramStudi
+  Data acuan (master) yang nilainya tetap dan
+  disiapkan saat pemasangan sistem, sehingga
+  tidak memiliki use case pengelolaan tersendiri.
+end note
 
 ProgramStudi "1" -- "0..*" Mahasiswa : memiliki >
 Mahasiswa "1" -- "0..*" NilaiIpkSemester : mencatat >
@@ -154,6 +171,15 @@ KlasterisasiService ..> SertifikatBahasa : <<use>>
 KlasterisasiService ..> KlasterisasiEksekusi : <<use>>
 KlasterisasiService ..> KlasterisasiKlaster : <<use>>
 KlasterisasiService ..> KlasterisasiAnggota : <<use>>
+KlasterisasiService ..> KlasterisasiKategori : <<use>>
+
+note bottom of KlasterisasiKategori
+  Katalog nama & rekomendasi klaster.
+  Tidak direlasikan lewat kunci asing: pemetaan
+  dilakukan saat pelabelan berdasarkan peringkat
+  skor komposit, sehingga jumlah klaster (k) boleh
+  berubah tanpa mengubah skema basis data.
+end note
 @enduml
 
 @startuml Class-Pendukung
@@ -276,6 +302,48 @@ class Sekolah {
   +kota : String
 }
 
+class Program {
+  +id : Integer
+  +nama : String
+  +jenis : String
+  +penyelenggara : String
+  +pendaftaran_mulai : Date
+  +pendaftaran_selesai : Date
+  +kuota : Integer
+  +aktif : Boolean
+  +dibuat_oleh : Integer
+  +labelJenis() : String
+}
+
+class ProgramSyarat {
+  +id : Integer
+  +program_id : Integer
+  +bidang : String
+  +operator : String
+  +nilai : String
+  +wajib : Boolean
+  +label : String
+  +bidangEnum() : BidangKriteria
+  +operatorEnum() : OperatorKriteria
+  +nilaiTerdecode() : Mixed
+}
+
+class Peran {
+  +id : Integer
+  +kode : String
+  +nama : String
+  +dilindungi : Boolean
+  +wildcard : Boolean
+  +daftarKodeIzin() : Array
+  +{static} petaIzin() : Array
+}
+
+class IzinPeran {
+  +id : Integer
+  +peran_id : Integer
+  +izin_kode : String
+}
+
 class LogAktivitas {
   +id : Integer
   +pengguna_id : Integer
@@ -303,4 +371,13 @@ KknLokasi "1" -- "0..*" KknKelompok : menampung >
 KknDpl "0..1" -- "0..*" KknKelompok : membimbing >
 KknKelompok "1" -- "0..*" KknPeserta : beranggotakan >
 Pengguna "0..1" -- "0..*" LogAktivitas : tercatat >
+Program "1" *-- "0..*" ProgramSyarat : mensyaratkan >
+Pengguna "0..1" -- "0..*" Program : menyusun >
+Peran "1" *-- "0..*" IzinPeran : memuat >
+
+note bottom of ProgramSyarat
+  Penyaringan kandidat menguji syarat wajib
+  secara boolean (konjungsi/AND), bukan
+  pembobotan atau perangkingan alternatif.
+end note
 @enduml

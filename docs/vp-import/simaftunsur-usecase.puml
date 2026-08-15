@@ -55,6 +55,7 @@ rectangle SIMAFTUNSUR {
     usecase "Menjalankan Klasterisasi K-Means" as ucKlasterJalan
     usecase "Melihat Dashboard Hasil Klasterisasi" as ucKlasterLihat
     usecase "Melihat Detail Klaster" as ucKlasterDetail
+    usecase "Mengelola Kategori Klaster" as ucKategoriKlaster
   }
   package "Penilaian Non-Akademik (SKKM)" {
     usecase "Mengelola Prestasi" as ucPrestasi
@@ -104,6 +105,7 @@ stafwd3 -- ucIpk
 stafwd3 -- ucBahasa
 stafwd3 -- ucKlasterJalan
 stafwd3 -- ucKlasterLihat
+stafwd3 -- ucKategoriKlaster
 stafwd3 -- ucSaring
 
 ' --- Staf Prodi: penilaian non-akademik ---
@@ -151,6 +153,7 @@ rectangle "SIMAFTUNSUR — Modul Klasterisasi & Data Mahasiswa" {
   usecase "Menjalankan Klasterisasi K-Means" as ucKlasterJalan
   usecase "Melihat Dashboard Hasil Klasterisasi" as ucKlasterLihat
   usecase "Melihat Detail Klaster" as ucKlasterDetail
+  usecase "Mengelola Kategori Klaster" as ucKategoriKlaster
 }
 
 ucMhsImpor ..> ucMhsKelola : <<extend>>
@@ -164,6 +167,7 @@ stafwd3 -- ucIpk
 stafwd3 -- ucBahasa
 stafwd3 -- ucKlasterJalan
 stafwd3 -- ucKlasterLihat
+stafwd3 -- ucKategoriKlaster
 wd3 -- ucMhsLihat
 wd3 -- ucKlasterLihat
 admin -- ucMhsKelola

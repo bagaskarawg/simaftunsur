@@ -37,6 +37,7 @@ BERKAS = [
     ("01-bab2-teori-uml.md", "BAB-II-Landasan-Teori-UML.docx"),
     ("02-bab3-dasar-penilaian-dan-fitur.md", "BAB-III-Dasar-Penilaian-dan-Fitur.docx"),
     ("03-bab3-rangkuman-model-dan-flowchart.md", "BAB-III-Rangkuman-Model-dan-Flowchart.docx"),
+    ("09-bab3-penelusuran-usecase-kelas.md", "BAB-III-Penelusuran-Use-Case-dan-Kelas.docx"),
     ("04-bab4-pengujian.md", "BAB-IV-Pengujian-White-Box-dan-Black-Box.docx"),
     ("08-bab4-hasil-klasterisasi.md", "BAB-IV-Hasil-Klasterisasi.docx"),
     ("05-abstrak-id-en.md", "Abstrak-Indonesia-dan-Inggris.docx"),

@@ -11,6 +11,7 @@ adalah bahan yang disalin sendiri oleh penulis ke naskahnya.
 | `01-bab2-teori-uml.md` | Landasan teori UML 2.5.1, use case, activity, sequence, class, dan ERD; penegasan rujukan OMG vs Pressman | Bu Nazilah no. 5 |
 | `02-bab3-dasar-penilaian-dan-fitur.md` | Rubrik SKKM dipindah ke BAB III, dasar penetapan poin, konversi CEFR, dan pembobotan 45/35/20 | Bu Nazilah no. 3 & 4; Pak Hasbu no. 1 & 4; Pak Tarmin no. 2 & 3 |
 | `03-bab3-rangkuman-model-dan-flowchart.md` | Gambar rangkuman model beserta deskripsinya, dan penjelasan flowchart K-Means | Bu Nazilah no. 1 & 2 |
+| `09-bab3-penelusuran-usecase-kelas.md` | Penegasan cakupan use case vs class diagram dan tabel penelusuran use case terhadap kelas | Bu Nazilah (catatan lisan: use case sedikit vs class diagram banyak) |
 | `04-bab4-pengujian.md` | Subbab pengujian kotak hitam dan kotak putih beserta tabel jalur uji | Bu Nazilah no. 8 & 9 |
 | `05-abstrak-id-en.md` | Abstrak Bahasa Indonesia dan Bahasa Inggris | Bu Nazilah no. 10 |
 | `06-daftar-tabel-gambar-dan-tata-tulis.md` | Daftar gambar dan tabel, aturan caption, perbaikan tata letak cetak | Bu Nazilah no. 11; Pak Hasbu no. 2 & 3; Pak Tarmin no. 4 |
@@ -34,6 +35,7 @@ begitu hasil tempel tidak mengacaukan format naskah tujuan.
 | Landasan teori UML (BAB II) | `docx/BAB-II-Landasan-Teori-UML.docx` |
 | Rubrik, konversi CEFR, pembobotan (BAB III) | `docx/BAB-III-Dasar-Penilaian-dan-Fitur.docx` |
 | Rangkuman model & flowchart (BAB III) | `docx/BAB-III-Rangkuman-Model-dan-Flowchart.docx` |
+| Penelusuran use case & class diagram (BAB III) | `docx/BAB-III-Penelusuran-Use-Case-dan-Kelas.docx` |
 | Pengujian kotak hitam & kotak putih (BAB IV) | `docx/BAB-IV-Pengujian-White-Box-dan-Black-Box.docx` |
 | Hasil klasterisasi & analisis sensitivitas (BAB IV) | `docx/BAB-IV-Hasil-Klasterisasi.docx` |
 | Abstrak dwibahasa | `docx/Abstrak-Indonesia-dan-Inggris.docx` |
