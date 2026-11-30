@@ -142,7 +142,7 @@
         <x-kpi-card
             label="Siap Klaster"
             :value="number_format($siapKlaster)"
-            hint="Aktif &amp; semester ≥3"
+            hint="Aktif dan semester ≥3"
         />
     </section>
 

@@ -67,8 +67,13 @@ class extends Component {
 
     $e = $klaster->eksekusi;
 
-    // Kolom fitur snapshot yang ditampilkan di tabel anggota (7 fitur SKKM).
-    $kolomFitur = ['ipk_rata_rata', 'ipk_terakhir', 'tren', 'konsistensi', 'skor_prestasi', 'skor_kegiatan', 'skor_pengabdian'];
+    // Kolom fitur snapshot yang ditampilkan di tabel anggota (8 fitur). Kolom yang
+    // tidak ada pada snapshot eksekusi lama (mis. skor_bahasa) disaring agar
+    // eksekusi 7 fitur tetap tampil tanpa kolom kosong.
+    $kolomFitur = array_values(array_filter(
+        ['ipk_rata_rata', 'ipk_terakhir', 'tren', 'konsistensi', 'skor_prestasi', 'skor_kegiatan', 'skor_pengabdian', 'skor_bahasa'],
+        fn ($f) => $f !== 'skor_bahasa' || in_array('skor_bahasa', (array) ($e->fitur_dipakai ?? []), true),
+    ));
 @endphp
 
 <div>
@@ -227,6 +232,8 @@ class extends Component {
                                             —
                                         @elseif ($kf === 'tren')
                                             {{ sprintf('%+.3f', (float) $v) }}
+                                        @elseif ($kf === 'skor_bahasa')
+                                            {{ number_format((float) $v, 2) }}
                                         @elseif (str_starts_with($kf, 'skor_') || $kf === 'semester_aktif')
                                             {{ (int) $v }}
                                         @else

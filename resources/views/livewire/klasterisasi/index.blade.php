@@ -132,7 +132,8 @@ class extends Component {
         <h1 class="text-display text-slate-900">Klasterisasi Profil Mahasiswa</h1>
         <p class="mt-1 text-sm text-slate-500">
             Pengelompokan mahasiswa dengan algoritma <span class="font-medium text-slate-700">K-Means</span>
-            berdasarkan riwayat IPK. Evaluasi memakai Silhouette, Davies-Bouldin, dan Elbow.
+            berdasarkan profil akademik, non-akademik, dan bahasa. Jumlah klaster dipilih dengan
+            Elbow; mutu klaster dievaluasi dengan Silhouette dan Davies-Bouldin.
         </p>
     </div>
 
@@ -156,12 +157,14 @@ class extends Component {
                 <div>
                     <h2 class="text-base font-semibold text-slate-900">Jalankan Klasterisasi</h2>
                     <p class="mt-1 text-sm text-slate-500">
-                        Tujuh fitur (SKKM): IPK rata-rata, IPK terakhir, tren, konsistensi (F1–F4),
-                        serta skor prestasi, skor kegiatan/organisasi, dan skor pengabdian/hibah (F5–F7).
+                        Delapan fitur: IPK rata-rata, IPK terakhir, tren, konsistensi (F1–F4);
+                        skor prestasi, kegiatan/organisasi, pengabdian/hibah (F5–F7); dan skor bahasa
+                        terverifikasi (F8).
                     </p>
                     <p class="mt-2 text-sm text-slate-500">
-                        Jumlah klaster (k) ditentukan dari data melalui Elbow Method dan Silhouette
-                        Coefficient; penskalaan fitur memakai StandardScaler.
+                        Fitur diskalakan dengan StandardScaler lalu diberi bobot blok akademik 45%,
+                        non-akademik 35%, dan bahasa 20%. Jumlah klaster (k) ditentukan otomatis dengan
+                        Elbow Method (titik siku WCSS).
                     </p>
                 </div>
 
