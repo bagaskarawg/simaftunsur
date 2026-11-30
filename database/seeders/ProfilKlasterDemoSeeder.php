@@ -313,9 +313,9 @@ class ProfilKlasterDemoSeeder extends Seeder
         // yang sesuai maksud tier-nya.
         $skor = match ($jenis) {
             'toefl_itp' => match ($tier) {
-                'T' => mt_rand(543, 626),        // B2
-                'S' => mt_rand(460, 542),        // B1
-                default => mt_rand(400, 459),    // A2
+                'T' => mt_rand(543, 619),        // B2 (ETS 2023)
+                'S' => mt_rand(433, 542),        // B1
+                default => mt_rand(380, 432),    // A2
             },
             'toeic_lr' => match ($tier) {
                 'T' => mt_rand(785, 944),        // B2

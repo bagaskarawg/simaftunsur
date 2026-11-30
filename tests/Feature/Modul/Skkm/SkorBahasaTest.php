@@ -66,7 +66,7 @@ it('menyimpan sertifikat lewat modul dan mengisi level CEFR otomatis', function 
 
     $sertifikat = SertifikatBahasa::first();
 
-    // TOEFL ITP 550 berada di band B2 (543–626).
+    // TOEFL ITP 550 berada di band B2 (543–619, ETS 2023).
     expect($sertifikat->level_cefr)->toBe('B2')
         ->and($sertifikat->jenis_tes)->toBe('toefl_itp');
 });

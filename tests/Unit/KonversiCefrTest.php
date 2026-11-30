@@ -14,12 +14,14 @@ it('memetakan skor TOEFL ITP ke level CEFR sesuai tabel ETS', function (float $s
     expect(SertifikatBahasa::konversiCefr('toefl_itp', $skor)['level'])->toBe($level);
 })->with([
     [320, 'A1'],
-    [337, 'A2'],
-    [459, 'A2'],
-    [460, 'B1'],
+    [342, 'A1'],
+    [343, 'A2'],
+    [432, 'A2'],
+    [433, 'B1'],
     [500, 'B1'],
     [543, 'B2'],
-    [627, 'C1'],
+    [619, 'B2'],
+    [620, 'C1'],
     [677, 'C1'],
 ]);
 
@@ -45,8 +47,8 @@ it('memetakan skor TOEIC L&R ke level CEFR dan berhenti di C1', function (float 
 ]);
 
 it('menghitung posisi relatif di dalam band CEFR', function () {
-    // TOEFL ITP band B1 = 460–542 (lebar 82). Skor 501 tepat di tengah.
-    $hasil = SertifikatBahasa::konversiCefr('toefl_itp', 501);
+    // TOEFL ITP band B1 = 433–542 (lebar 109, ETS 2023). Skor 487,5 tepat di tengah.
+    $hasil = SertifikatBahasa::konversiCefr('toefl_itp', 487.5);
 
     expect($hasil['level'])->toBe('B1')
         ->and($hasil['posisi'])->toBeGreaterThan(0.49)

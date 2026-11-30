@@ -21,10 +21,12 @@
 |
 | dengan urutan_cefr A1=1 … C2=6 dan posisi_dalam_band = (skor − batas_bawah)
 | / (batas_atas − batas_bawah), bernilai 0–1. Hasilnya kontinu (mis. TOEFL ITP
-| 500 → B1 = 3 + 0,49 = 3,49) sehingga tidak menumpuk hanya pada enam nilai.
+| 500 → B1 = 3 + 0,61 = 3,61) sehingga tidak menumpuk hanya pada enam nilai.
 |
 | SUMBER TABEL (seluruhnya terbitan penyelenggara tes):
-|   - TOEFL ITP  : ETS Global, "Mapping of the TOEFL ITP tests to the CEFR".
+|   - TOEFL ITP  : ETS (2023), "Mapping the TOEFL ITP Tests onto the Common
+|                  European Framework of Reference: Executive Summary". Versi
+|                  ETS 2012 (A2 337, B1 460, C1 627) tidak dipakai lagi.
 |   - TOEFL iBT  : Papageorgiou, Tannenbaum, Bridgeman & Cho (2015), "The
 |                  Association Between TOEFL iBT Test Scores and the CEFR
 |                  Levels", ETS Research Memorandum RM-15-06.
@@ -75,7 +77,8 @@ return [
     | JANGAN diubah menjadi 0. Pemegang sertifikat bernilai minimal 2,0; menaruh
     | kelompok tanpa sertifikat di 0 melebarkan jurang antar-kelompok dari satu
     | tingkat menjadi dua, sehingga porsi ragam fitur yang benar-benar mengukur
-    | kemampuan turun dari 10,8% menjadi 6,2% (diukur atas 957 mahasiswa).
+    | kemampuan turun dari 9,4% menjadi 5,4% (diukur atas 957 mahasiswa, eksekusi
+    | 30 November 2026).
     | Logika "nol poin bila tanpa bukti" berlaku pada PENSKORAN (modul
     | Penyaringan Kandidat), bukan pada pembentukan fitur berbasis JARAK.
     */
@@ -97,13 +100,13 @@ return [
             'rentang' => [310, 677],
             'desimal' => 0,
             'tabel' => [
-                'A1' => [310, 336],
-                'A2' => [337, 459],
-                'B1' => [460, 542],
-                'B2' => [543, 626],
-                'C1' => [627, 677],
+                'A1' => [310, 342],
+                'A2' => [343, 432],
+                'B1' => [433, 542],
+                'B2' => [543, 619],
+                'C1' => [620, 677],
             ],
-            'catatan' => 'ETS Global. Rentang di bawah 337 tidak dipetakan ETS; diperlakukan A1.',
+            'catatan' => 'ETS (2023), skor total. Rentang di bawah 343 tidak dipetakan ETS; diperlakukan A1.',
         ],
 
         'toefl_ibt' => [
