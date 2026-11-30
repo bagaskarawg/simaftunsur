@@ -155,7 +155,7 @@ angka fitur. Dengan begitu jembatan pembanding antar-tes memiliki dasar resmi.
 
 | Jenis tes | A1 | A2 | B1 | B2 | C1 | C2 | Sumber pemetaan |
 |---|---|---|---|---|---|---|---|
-| TOEFL ITP | < 337 | 337–459 | 460–542 | 543–626 | 627–677 | — | ETS Global |
+| TOEFL ITP | 310–342 | 343–432 | 433–542 | 543–619 | 620–677 | — | ETS (2023) |
 | TOEFL iBT (skala 0–120) | (asumsi) | (asumsi) | 42–71 | 72–94 | 95–114 | 115–120 | Papageorgiou dkk. (2015) |
 | TOEFL iBT (skala 1–6, sejak 21 Jan 2026) | 1–1,5 | 2–2,5 | 3–3,5 | 4–4,5 | 5–5,5 | 6 | ETS (2026) |
 | IELTS Academic | ≤ 3,0 | 3,5–4,5 | 5,0–5,5 | 6,0–6,5 | 7,0–8,0 | 8,5–9,0 | IELTS/Cambridge English |
@@ -180,16 +180,16 @@ posisi_band = ──────────────────────
 ```
 
 **Contoh perhitungan.** Mahasiswa dengan TOEFL ITP 500 berada pada band B1
-(460–542), sehingga:
+(433–542), sehingga:
 
 ```
-posisi_band = (500 − 460) / (542 − 460) = 40 / 82 = 0,4878
-F8          = 3 + 0,4878 = 3,49
+posisi_band = (500 − 433) / (542 − 433) = 67 / 109 = 0,6147
+F8          = 3 + 0,6147 = 3,61
 ```
 
 | Sertifikat | Band | Posisi | Nilai F8 |
 |---|---|---:|---:|
-| TOEFL ITP 500 | B1 | 0,49 | 3,49 |
+| TOEFL ITP 500 | B1 | 0,61 | 3,61 |
 | IELTS 6,0 | B2 | 0,00 | 4,00 |
 | TOEIC 800 | B2 | 0,09 | 4,09 |
 | TOEFL iBT (skala baru) 4,5 | B2 | 1,00 | 5,00 |

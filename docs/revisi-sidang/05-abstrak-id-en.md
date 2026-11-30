@@ -1,5 +1,11 @@
 # Abstrak (Bahasa Indonesia & Bahasa Inggris)
 
+> **DIGANTIKAN (30 Nov 2026).** Angka pada berkas ini berasal dari eksekusi #3/#5 (Agustus
+> 2026) dengan tabel TOEFL ITP versi ETS 2012. Setelah tabel diperbarui ke ETS (2023),
+> klasterisasi dijalankan ulang (eksekusi #6): k = 5, Silhouette 0,2923, Davies-Bouldin 1,2004,
+> Jaccard 0,9551, imputasi F8 566/957 (59,1%). Angka terbaru ada di naskah
+> `... - REVISI SIDANG.docx`; lihat `PANDUAN-NASKAH-REVISI.md`.
+
 > **Menjawab catatan Bu Nazilah no. 10:** "Abstrak Inggris dan Indonesia."
 >
 > **Catatan penting:** angka hasil (nilai k, Silhouette, Davies-Bouldin, jumlah

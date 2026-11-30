@@ -8,6 +8,7 @@ adalah bahan yang disalin sendiri oleh penulis ke naskahnya.
 
 | Berkas | Isi | Menjawab catatan |
 |---|---|---|
+| `RINGKASAN-PERUBAHAN-LAPORAN.md` | **Mulai dari sini** — daftar periksa perubahan per bab yang harus dilakukan pada naskah | Semua |
 | `01-bab2-teori-uml.md` | Landasan teori UML 2.5.1, use case, activity, sequence, class, dan ERD; penegasan rujukan OMG vs Pressman | Bu Nazilah no. 5 |
 | `02-bab3-dasar-penilaian-dan-fitur.md` | Rubrik SKKM dipindah ke BAB III, dasar penetapan poin, konversi CEFR, dan pembobotan 45/35/20 | Bu Nazilah no. 3 & 4; Pak Hasbu no. 1 & 4; Pak Tarmin no. 2 & 3 |
 | `03-bab3-rangkuman-model-dan-flowchart.md` | Gambar rangkuman model beserta deskripsinya, dan penjelasan flowchart K-Means | Bu Nazilah no. 1 & 2 |
